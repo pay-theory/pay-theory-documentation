@@ -148,6 +148,132 @@
       ],
       "returnTypeString": "Authorizations"
     },
+    "authorization": {
+      "name": "authorization",
+      "operationType": "query",
+      "description": "Returns a single authorization by its id.",
+      "arguments": [
+        {
+          "name": "authorization_id",
+          "description": "The Pay Theory unique identifier of the authorization.",
+          "isRequired": true,
+          "type": {
+            "kind": "TYPE_REF",
+            "name": "String",
+            "link": "#string"
+          },
+          "typeString": "String!",
+          "directives": {}
+        }
+      ],
+      "nestedArguments": [],
+      "returnType": {
+        "kind": "TYPE_REF",
+        "name": "Authorization",
+        "link": "#authorization"
+      },
+      "directives": {
+        "docGroup": {
+          "name": "Authorization",
+          "sidebarTitle": "Get Authorization",
+          "displayLabel": "Get Authorization"
+        },
+        "docPriority": {
+          "level": 2
+        }
+      },
+      "referencedTypes": [
+        "Authorization",
+        "String"
+      ],
+      "isDeprecated": false,
+      "examples": [
+        {
+          "name": "Read one authorization by its ID",
+          "description": "Reads one authorization directly by its id, returning amount, currency, status, and the payment method id.",
+          "query": "query Authorization($authorization_id: String!) {\n  authorization(authorization_id: $authorization_id) {\n    authorization_id\n    merchant_uid\n    amount\n    currency\n    status\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
+          "variables": {
+            "authorization_id": "ptl_auth_10caRS6SSmWVeVdpMEwg3O"
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "authorization": {
+                  "authorization_id": "ptl_auth_10caRS6SSmWVeVdpMEwg3O",
+                  "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                  "amount": 100,
+                  "currency": "USD",
+                  "status": "SUCCEEDED",
+                  "updated_row_at": "2026-10-27T20:02:55.956Z",
+                  "payment_method": {
+                    "payment_method_id": "ptl_pmt_QfSAd0OiXmbz1vOhERib8"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no authorization",
+          "description": "An id that matches no authorization returns null with a CLIENT_ERROR, not an empty result.",
+          "query": "query Authorization($authorization_id: String!) {\n  authorization(authorization_id: $authorization_id) {\n    authorization_id\n    merchant_uid\n    amount\n    currency\n    status\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
+          "variables": {
+            "authorization_id": "ptl_auth_45frRS6SSmWVeVdpMEwd5P"
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "authorization": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "authorization"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "authorization not found"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "An empty ID",
+          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
+          "query": "query Authorization($authorization_id: String!) {\n  authorization(authorization_id: $authorization_id) {\n    authorization_id\n    merchant_uid\n    amount\n    currency\n    status\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
+          "variables": {
+            "authorization_id": ""
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "authorization": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "authorization"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "authorization_id is required"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "returnTypeString": "Authorization"
+    },
     "barcode": {
       "name": "barcode",
       "operationType": "query",
@@ -378,6 +504,128 @@
         }
       ],
       "returnTypeString": "Disputes"
+    },
+    "dispute": {
+      "name": "dispute",
+      "operationType": "query",
+      "description": "Returns a single dispute by its id.",
+      "arguments": [
+        {
+          "name": "dispute_id",
+          "description": "The Pay Theory unique identifier of the dispute.",
+          "isRequired": true,
+          "type": {
+            "kind": "TYPE_REF",
+            "name": "String",
+            "link": "#string"
+          },
+          "typeString": "String!",
+          "directives": {}
+        }
+      ],
+      "nestedArguments": [],
+      "returnType": {
+        "kind": "TYPE_REF",
+        "name": "Dispute",
+        "link": "#dispute"
+      },
+      "directives": {
+        "docGroup": {
+          "name": "Disputes",
+          "sidebarTitle": "Get Dispute",
+          "displayLabel": "Get Dispute"
+        },
+        "docPriority": {
+          "level": 2
+        }
+      },
+      "referencedTypes": [
+        "Dispute",
+        "String"
+      ],
+      "isDeprecated": false,
+      "examples": [
+        {
+          "name": "Read one dispute by its ID",
+          "description": "Reads one dispute directly by its id, returning amount and status.",
+          "query": "query Dispute($dispute_id: String!) {\n  dispute(dispute_id: $dispute_id) {\n    dispute_id\n    merchant_uid\n    amount\n    status\n    updated_row_at\n  }\n}",
+          "variables": {
+            "dispute_id": "ptl_disp_3q2i6S7j5yHMASwGB0kk7b"
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "dispute": {
+                  "dispute_id": "ptl_disp_3q2i6S7j5yHMASwGB0kk7b",
+                  "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                  "amount": 500,
+                  "status": "PENDING",
+                  "updated_row_at": "2026-10-26T19:28:36.187Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no dispute",
+          "description": "An id that matches no dispute returns null with a CLIENT_ERROR, not an empty result.",
+          "query": "query Dispute($dispute_id: String!) {\n  dispute(dispute_id: $dispute_id) {\n    dispute_id\n    merchant_uid\n    amount\n    status\n    updated_row_at\n  }\n}",
+          "variables": {
+            "dispute_id": "ptl_disp_6y7i6S7j5yHMASwGB0ky8c"
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "dispute": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "dispute"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "dispute not found"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "An empty ID",
+          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
+          "query": "query Dispute($dispute_id: String!) {\n  dispute(dispute_id: $dispute_id) {\n    dispute_id\n    merchant_uid\n    amount\n    status\n    updated_row_at\n  }\n}",
+          "variables": {
+            "dispute_id": ""
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "dispute": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "dispute"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "dispute_id is required"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "returnTypeString": "Dispute"
     },
     "idempotencyLookup": {
       "name": "idempotencyLookup",
@@ -669,6 +917,131 @@
         }
       ],
       "returnTypeString": "Invoices"
+    },
+    "invoice": {
+      "name": "invoice",
+      "operationType": "query",
+      "description": "Returns a single invoice by its id.",
+      "arguments": [
+        {
+          "name": "invoice_id",
+          "description": "The Pay Theory unique identifier of the invoice.",
+          "isRequired": true,
+          "type": {
+            "kind": "TYPE_REF",
+            "name": "String",
+            "link": "#string"
+          },
+          "typeString": "String!",
+          "directives": {}
+        }
+      ],
+      "nestedArguments": [],
+      "returnType": {
+        "kind": "TYPE_REF",
+        "name": "Invoice",
+        "link": "#invoice"
+      },
+      "directives": {
+        "docGroup": {
+          "name": "Invoice",
+          "sidebarTitle": "Get Invoice",
+          "displayLabel": "Get Invoice"
+        },
+        "docPriority": {
+          "level": 2
+        }
+      },
+      "referencedTypes": [
+        "Invoice",
+        "String"
+      ],
+      "isDeprecated": false,
+      "examples": [
+        {
+          "name": "Read one invoice by its ID",
+          "description": "Reads one invoice directly by its id, returning amount, status, and the payor id.",
+          "query": "query Invoice($invoice_id: String!) {\n  invoice(invoice_id: $invoice_id) {\n    invoice_id\n    merchant_uid\n    invoice_amount\n    status\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "invoice_id": "ptl_inv_1094f2atBv7Rb66SG1Jhap"
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "invoice": {
+                  "invoice_id": "ptl_inv_1094f2atBv7Rb66SG1Jhap",
+                  "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                  "invoice_amount": 1234,
+                  "status": "NOT_PAID",
+                  "updated_row_at": "2026-11-02T13:27:19.480Z",
+                  "payor": {
+                    "payor_id": "ptl_pay_101yaFoA04XEQ3xCp3N3xZ"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no invoice",
+          "description": "An id that matches no invoice returns null with a CLIENT_ERROR, not an empty result.",
+          "query": "query Invoice($invoice_id: String!) {\n  invoice(invoice_id: $invoice_id) {\n    invoice_id\n    merchant_uid\n    invoice_amount\n    status\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "invoice_id": "ptl_inv_1094f2uvLv7Rb66SG1Jwer"
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "invoice": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "invoice"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "invoice not found"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "An empty ID",
+          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
+          "query": "query Invoice($invoice_id: String!) {\n  invoice(invoice_id: $invoice_id) {\n    invoice_id\n    merchant_uid\n    invoice_amount\n    status\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "invoice_id": ""
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "invoice": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "invoice"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "invoice_id is required"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "returnTypeString": "Invoice"
     },
     "merchant": {
       "name": "merchant",
@@ -1395,6 +1768,48 @@
       ],
       "returnTypeString": "PaymentMethodTokens"
     },
+    "paymentMethodToken": {
+      "name": "paymentMethodToken",
+      "operationType": "query",
+      "description": "Returns a single payment method by its id. Use it to read a payment method back right after createPaymentMethod.",
+      "arguments": [
+        {
+          "name": "payment_method_id",
+          "description": "The Pay Theory unique identifier of the payment method.",
+          "isRequired": true,
+          "type": {
+            "kind": "TYPE_REF",
+            "name": "String",
+            "link": "#string"
+          },
+          "typeString": "String!",
+          "directives": {}
+        }
+      ],
+      "nestedArguments": [],
+      "returnType": {
+        "kind": "TYPE_REF",
+        "name": "PaymentMethodToken",
+        "link": "#payment-method-token"
+      },
+      "directives": {
+        "docGroup": {
+          "name": "Payment Method Token",
+          "sidebarTitle": "Get Payment Method Token",
+          "displayLabel": "Get Payment Method Token"
+        },
+        "docPriority": {
+          "level": 2
+        }
+      },
+      "referencedTypes": [
+        "PaymentMethodToken",
+        "String"
+      ],
+      "isDeprecated": false,
+      "examples": [],
+      "returnTypeString": "PaymentMethodToken"
+    },
     "validatePaymentMethodOwnership": {
       "name": "validatePaymentMethodOwnership",
       "operationType": "query",
@@ -1734,6 +2149,129 @@
       ],
       "returnTypeString": "Payors"
     },
+    "payor": {
+      "name": "payor",
+      "operationType": "query",
+      "description": "Returns a single payor by its id.",
+      "arguments": [
+        {
+          "name": "payor_id",
+          "description": "The Pay Theory unique identifier of the payor.",
+          "isRequired": true,
+          "type": {
+            "kind": "TYPE_REF",
+            "name": "String",
+            "link": "#string"
+          },
+          "typeString": "String!",
+          "directives": {}
+        }
+      ],
+      "nestedArguments": [],
+      "returnType": {
+        "kind": "TYPE_REF",
+        "name": "Payor",
+        "link": "#payor"
+      },
+      "directives": {
+        "docGroup": {
+          "name": "Payor",
+          "sidebarTitle": "Get Payor",
+          "displayLabel": "Get Payor"
+        },
+        "docPriority": {
+          "level": 2
+        }
+      },
+      "referencedTypes": [
+        "Payor",
+        "String"
+      ],
+      "isDeprecated": false,
+      "examples": [
+        {
+          "name": "Read one payor by its ID",
+          "description": "Reads one payor directly by its id. created_row_at is populated here.",
+          "query": "query Payor($payor_id: String!) {\n  payor(payor_id: $payor_id) {\n    payor_id\n    merchant_uid\n    full_name\n    email\n    created_row_at\n    updated_row_at\n  }\n}",
+          "variables": {
+            "payor_id": "ptl_pay_fVIll8ETlfzNyeSHETQsz"
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "payor": {
+                  "payor_id": "ptl_pay_fVIll8ETlfzNyeSHETQsz",
+                  "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                  "full_name": "Pat Theodore",
+                  "email": "pat@example.com",
+                  "created_row_at": "2026-11-04T16:51:51.773Z",
+                  "updated_row_at": "2026-11-04T16:52:32.779Z"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no payor",
+          "description": "An id that matches no payor returns null with a CLIENT_ERROR, not an empty result.",
+          "query": "query Payor($payor_id: String!) {\n  payor(payor_id: $payor_id) {\n    payor_id\n    merchant_uid\n    full_name\n    email\n    created_row_at\n    updated_row_at\n  }\n}",
+          "variables": {
+            "payor_id": "ptl_pay_lkll9SYlfzNyeSHETQsz"
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "payor": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "payor"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "payor not found"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "An empty ID",
+          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
+          "query": "query Payor($payor_id: String!) {\n  payor(payor_id: $payor_id) {\n    payor_id\n    merchant_uid\n    full_name\n    email\n    created_row_at\n    updated_row_at\n  }\n}",
+          "variables": {
+            "payor_id": ""
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "payor": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "payor"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "payor_id is required"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "returnTypeString": "Payor"
+    },
     "recurringPayments": {
       "name": "recurringPayments",
       "operationType": "query",
@@ -1889,6 +2427,136 @@
         }
       ],
       "returnTypeString": "RecurringPayments"
+    },
+    "recurringPayment": {
+      "name": "recurringPayment",
+      "operationType": "query",
+      "description": "Returns a single recurring payment by its id.",
+      "arguments": [
+        {
+          "name": "recurring_id",
+          "description": "The Pay Theory unique identifier of the recurring payment.",
+          "isRequired": true,
+          "type": {
+            "kind": "TYPE_REF",
+            "name": "String",
+            "link": "#string"
+          },
+          "typeString": "String!",
+          "directives": {}
+        }
+      ],
+      "nestedArguments": [],
+      "returnType": {
+        "kind": "TYPE_REF",
+        "name": "RecurringPayment",
+        "link": "#recurring-payment"
+      },
+      "directives": {
+        "docGroup": {
+          "name": "Recurring Payment",
+          "sidebarTitle": "Get Recurring Payment",
+          "displayLabel": "Get Recurring Payment"
+        },
+        "docPriority": {
+          "level": 2
+        }
+      },
+      "referencedTypes": [
+        "RecurringPayment",
+        "String"
+      ],
+      "isDeprecated": false,
+      "examples": [
+        {
+          "name": "Read one recurring payment by its ID",
+          "description": "Reads one recurring payment directly by its id. is_active is false because the schedule in this example is no longer active.",
+          "query": "query RecurringPayment($recurring_id: String!) {\n  recurringPayment(recurring_id: $recurring_id) {\n    recurring_id\n    merchant_uid\n    recurring_name\n    amount_per_payment\n    payment_interval\n    is_active\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "recurring_id": "ptl_rec_64ImZH6LpufCQddDXX2OYH"
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "recurringPayment": {
+                  "recurring_id": "ptl_rec_64ImZH6LpufCQddDXX2OYH",
+                  "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                  "recurring_name": "Weekly donation",
+                  "amount_per_payment": 1000,
+                  "payment_interval": "WEEKLY",
+                  "is_active": false,
+                  "updated_row_at": "2026-09-04T20:25:33.000Z",
+                  "payment_method": {
+                    "payment_method_id": "ptl_pmt_5Q85Bcghv1Ppxfk7PGYrLd"
+                  },
+                  "payor": {
+                    "payor_id": "ptl_pay_5Q860Z2ouH3KKLnWfNpyxd"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no recurring payment",
+          "description": "An id that matches no recurring payment returns null with a CLIENT_ERROR, not an empty result.",
+          "query": "query RecurringPayment($recurring_id: String!) {\n  recurringPayment(recurring_id: $recurring_id) {\n    recurring_id\n    merchant_uid\n    recurring_name\n    amount_per_payment\n    payment_interval\n    is_active\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "recurring_id": "ptl_rec_does_not_exist"
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "recurringPayment": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "recurringPayment"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "recurring payment not found"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "An empty ID",
+          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
+          "query": "query RecurringPayment($recurring_id: String!) {\n  recurringPayment(recurring_id: $recurring_id) {\n    recurring_id\n    merchant_uid\n    recurring_name\n    amount_per_payment\n    payment_interval\n    is_active\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "recurring_id": ""
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "recurringPayment": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "recurringPayment"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "recurring_id is required"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "returnTypeString": "RecurringPayment"
     },
     "missedRecurringPaymentData": {
       "name": "missedRecurringPaymentData",
@@ -2717,6 +3385,133 @@
         }
       ],
       "returnTypeString": "Transactions"
+    },
+    "transaction": {
+      "name": "transaction",
+      "operationType": "query",
+      "description": "Returns a single transaction by its id.",
+      "arguments": [
+        {
+          "name": "transaction_id",
+          "description": "The Pay Theory unique identifier of the transaction.",
+          "isRequired": true,
+          "type": {
+            "kind": "TYPE_REF",
+            "name": "String",
+            "link": "#string"
+          },
+          "typeString": "String!",
+          "directives": {}
+        }
+      ],
+      "nestedArguments": [],
+      "returnType": {
+        "kind": "TYPE_REF",
+        "name": "Transaction",
+        "link": "#transaction"
+      },
+      "directives": {
+        "docGroup": {
+          "name": "Transaction",
+          "sidebarTitle": "Get Transaction",
+          "displayLabel": "Get Transaction"
+        },
+        "docPriority": {
+          "level": 2
+        }
+      },
+      "referencedTypes": [
+        "Transaction",
+        "String"
+      ],
+      "isDeprecated": false,
+      "examples": [
+        {
+          "name": "Read one transaction by its ID",
+          "description": "Reads one transaction directly by its id, returning amount, currency, status, type, and the payment method id.",
+          "query": "query Transaction($transaction_id: String!) {\n  transaction(transaction_id: $transaction_id) {\n    transaction_id\n    merchant_uid\n    gross_amount\n    currency\n    status\n    transaction_type\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
+          "variables": {
+            "transaction_id": "ptl_txn_100axYZQhHUJRMozS7EHQM"
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "transaction": {
+                  "transaction_id": "ptl_txn_100axYZQhHUJRMozS7EHQM",
+                  "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                  "gross_amount": 993,
+                  "currency": "USD",
+                  "status": "PENDING",
+                  "transaction_type": "DEBIT",
+                  "updated_row_at": "2026-11-13T15:51:46.012Z",
+                  "payment_method": {
+                    "payment_method_id": "ptl_pmt_10iLUzbGZ405slR4AJcqED"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no transaction",
+          "description": "An id that matches no transaction returns null with a CLIENT_ERROR, not an empty result.",
+          "query": "query Transaction($transaction_id: String!) {\n  transaction(transaction_id: $transaction_id) {\n    transaction_id\n    merchant_uid\n    gross_amount\n    currency\n    status\n    transaction_type\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
+          "variables": {
+            "transaction_id": "ptl_txn_780axYZQhHUJRMozS7EGHY"
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "transaction": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "transaction"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "transaction not found"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "An empty ID",
+          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
+          "query": "query Transaction($transaction_id: String!) {\n  transaction(transaction_id: $transaction_id) {\n    transaction_id\n    merchant_uid\n    gross_amount\n    currency\n    status\n    transaction_type\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
+          "variables": {
+            "transaction_id": ""
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "transaction": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "transaction"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "transaction_id is required"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "returnTypeString": "Transaction"
     },
     "serviceFee": {
       "name": "serviceFee",

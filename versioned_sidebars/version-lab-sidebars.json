@@ -36,6 +36,11 @@
         },
         {
           "type": "doc",
+          "id": "api/authorization/authorization",
+          "label": "Get Authorization"
+        },
+        {
+          "type": "doc",
           "id": "api/authorization/create-authorization",
           "label": "Create Authorization"
         },
@@ -84,6 +89,11 @@
           "type": "doc",
           "id": "api/disputes/disputes",
           "label": "List Disputes"
+        },
+        {
+          "type": "doc",
+          "id": "api/disputes/dispute",
+          "label": "Get Dispute"
         }
       ],
       "collapsible": true,
@@ -110,6 +120,11 @@
           "type": "doc",
           "id": "api/invoice/invoices",
           "label": "List Invoices"
+        },
+        {
+          "type": "doc",
+          "id": "api/invoice/invoice",
+          "label": "Get Invoice"
         },
         {
           "type": "doc",
@@ -225,6 +240,11 @@
         },
         {
           "type": "doc",
+          "id": "api/payment-method-token/payment-method-token",
+          "label": "Get Payment Method Token"
+        },
+        {
+          "type": "doc",
           "id": "api/payment-method-token/create-payment-method",
           "label": "Create Payment Method"
         },
@@ -253,6 +273,11 @@
         },
         {
           "type": "doc",
+          "id": "api/payor/payor",
+          "label": "Get Payor"
+        },
+        {
+          "type": "doc",
           "id": "api/payor/create-payor",
           "label": "Create Payor"
         },
@@ -273,6 +298,11 @@
           "type": "doc",
           "id": "api/recurring-payment/recurring-payments",
           "label": "List Recurring Payments"
+        },
+        {
+          "type": "doc",
+          "id": "api/recurring-payment/recurring-payment",
+          "label": "Get Recurring Payment"
         },
         {
           "type": "doc",
@@ -362,6 +392,11 @@
           "type": "doc",
           "id": "api/transaction/transactions",
           "label": "List Transactions"
+        },
+        {
+          "type": "doc",
+          "id": "api/transaction/transaction",
+          "label": "Get Transaction"
         },
         {
           "type": "doc",

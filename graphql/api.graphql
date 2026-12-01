@@ -3271,6 +3271,42 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
         description: "When selected, filters transaction rows by payor fields such as email."
       }
     ])
+  # --- Single-item lookup queries (DRAFT — pending Austin confirmation these are live on production) ---
+  "Returns a single transaction by its id."
+  transaction(
+    "The Pay Theory unique identifier of the transaction."
+    transaction_id: String!
+  ): Transaction @docGroup(name: "Transaction", sidebarTitle: "Get Transaction") @docPriority(level: 2)
+  "Returns a single authorization by its id."
+  authorization(
+    "The Pay Theory unique identifier of the authorization."
+    authorization_id: String!
+  ): Authorization @docGroup(name: "Authorization", sidebarTitle: "Get Authorization") @docPriority(level: 2)
+  "Returns a single payment method by its id. Use it to read a payment method back right after createPaymentMethod."
+  paymentMethodToken(
+    "The Pay Theory unique identifier of the payment method."
+    payment_method_id: String!
+  ): PaymentMethodToken @docGroup(name: "Payment Method Token", sidebarTitle: "Get Payment Method Token") @docPriority(level: 2)
+  "Returns a single payor by its id."
+  payor(
+    "The Pay Theory unique identifier of the payor."
+    payor_id: String!
+  ): Payor @docGroup(name: "Payor", sidebarTitle: "Get Payor") @docPriority(level: 2)
+  "Returns a single invoice by its id."
+  invoice(
+    "The Pay Theory unique identifier of the invoice."
+    invoice_id: String!
+  ): Invoice @docGroup(name: "Invoice", sidebarTitle: "Get Invoice") @docPriority(level: 2)
+  "Returns a single recurring payment by its id."
+  recurringPayment(
+    "The Pay Theory unique identifier of the recurring payment."
+    recurring_id: String!
+  ): RecurringPayment @docGroup(name: "Recurring Payment", sidebarTitle: "Get Recurring Payment") @docPriority(level: 2)
+  "Returns a single dispute by its id."
+  dispute(
+    "The Pay Theory unique identifier of the dispute."
+    dispute_id: String!
+  ): Dispute @docGroup(name: "Disputes", sidebarTitle: "Get Dispute") @docPriority(level: 2)
   "Returns users."
   users(
     "The user pool to query. One of the following: MERCHANT, SYSTEM, PARTNER."

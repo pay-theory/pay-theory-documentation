@@ -602,6 +602,11 @@ const __gqlDocsItems = [
       },
       {
         type: 'doc',
+        id: 'api/authorization/authorization',
+        label: 'Get Authorization',
+      },
+      {
+        type: 'doc',
         id: 'api/authorization/create-authorization',
         label: 'Create Authorization',
       },
@@ -651,6 +656,11 @@ const __gqlDocsItems = [
         id: 'api/disputes/disputes',
         label: 'List Disputes',
       },
+      {
+        type: 'doc',
+        id: 'api/disputes/dispute',
+        label: 'Get Dispute',
+      },
     ],
     collapsible: true,
     collapsed: true,
@@ -676,6 +686,11 @@ const __gqlDocsItems = [
         type: 'doc',
         id: 'api/invoice/invoices',
         label: 'List Invoices',
+      },
+      {
+        type: 'doc',
+        id: 'api/invoice/invoice',
+        label: 'Get Invoice',
       },
       {
         type: 'doc',
@@ -791,6 +806,11 @@ const __gqlDocsItems = [
       },
       {
         type: 'doc',
+        id: 'api/payment-method-token/payment-method-token',
+        label: 'Get Payment Method Token',
+      },
+      {
+        type: 'doc',
         id: 'api/payment-method-token/create-payment-method',
         label: 'Create Payment Method',
       },
@@ -819,6 +839,11 @@ const __gqlDocsItems = [
       },
       {
         type: 'doc',
+        id: 'api/payor/payor',
+        label: 'Get Payor',
+      },
+      {
+        type: 'doc',
         id: 'api/payor/create-payor',
         label: 'Create Payor',
       },
@@ -839,6 +864,11 @@ const __gqlDocsItems = [
         type: 'doc',
         id: 'api/recurring-payment/recurring-payments',
         label: 'List Recurring Payments',
+      },
+      {
+        type: 'doc',
+        id: 'api/recurring-payment/recurring-payment',
+        label: 'Get Recurring Payment',
       },
       {
         type: 'doc',
@@ -928,6 +958,11 @@ const __gqlDocsItems = [
         type: 'doc',
         id: 'api/transaction/transactions',
         label: 'List Transactions',
+      },
+      {
+        type: 'doc',
+        id: 'api/transaction/transaction',
+        label: 'Get Transaction',
       },
       {
         type: 'doc',
@@ -2106,12 +2141,7 @@ const __gqlDocsItems = [
   },
 ];
 const __gqlDocsTargetKey = 'apiSidebar';
-/**
- * @param {any} items
- * @param {any} insert
- * @param {any} [opts]
- * @returns {any}
- */
+/** @type {(items: any, insert: any, opts?: {mode?: string, reference?: string}) => any} */
 const __gqlDocsMerge = (items, insert, opts) => {
   const list = Array.isArray(items) ? items.slice() : [];
   const mode = opts?.mode ?? 'replace';
