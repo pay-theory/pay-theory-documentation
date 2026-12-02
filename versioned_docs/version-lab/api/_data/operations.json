@@ -1729,6 +1729,77 @@
           }
         },
         {
+          "name": "Find one payment method by its ID",
+          "description": "Filtering the list by a single payment_method_id reads that payment method on the first read, even right after createPaymentMethod.",
+          "query": "query PaymentMethodTokens($query: SqlQuery, $limit: Int) {\n    paymentMethodTokens(query: $query, limit: $limit) {\n      items {\n        payment_method_id\n        merchant_uid\n        payment_type\n        last_four\n        card_brand\n        card_type\n        exp_date\n        full_name\n        is_active\n        wallet_type\n      }\n      total_row_count\n    }\n  }",
+          "variables": {
+            "query": {
+              "query_list": [
+                {
+                  "key": "payment_method_id",
+                  "value": "ptl_pmt_101B3AMI3k5gQFhcPqa3So",
+                  "operator": "EQUAL"
+                }
+              ]
+            },
+            "limit": 2
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "paymentMethodTokens": {
+                  "items": [
+                    {
+                      "payment_method_id": "ptl_pmt_101B3AMI3k5gQFhcPqa3So",
+                      "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                      "payment_type": "CARD",
+                      "last_four": "5454",
+                      "card_brand": "MASTERCARD",
+                      "card_type": "BUSINESS_CREDIT",
+                      "exp_date": "1230",
+                      "full_name": "Pat Theodore",
+                      "is_active": true,
+                      "wallet_type": null
+                    }
+                  ],
+                  "total_row_count": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no payment method",
+          "description": "An id that matches nothing returns an empty items array and total_row_count 0 — no error, unlike the single-item paymentMethodToken query.",
+          "query": "query PaymentMethodTokens($query: SqlQuery, $limit: Int) {\n    paymentMethodTokens(query: $query, limit: $limit) {\n      items {\n        payment_method_id\n        merchant_uid\n        payment_type\n        last_four\n        card_brand\n        card_type\n        exp_date\n        full_name\n        is_active\n        wallet_type\n      }\n      total_row_count\n    }\n  }",
+          "variables": {
+            "query": {
+              "query_list": [
+                {
+                  "key": "payment_method_id",
+                  "value": "ptl_pmt_90kLzXYQhHUJRMozS7EHQM",
+                  "operator": "EQUAL"
+                }
+              ]
+            },
+            "limit": 2
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "paymentMethodTokens": {
+                  "items": [],
+                  "total_row_count": 0
+                }
+              }
+            }
+          }
+        },
+        {
           "name": "Invalid column",
           "description": "Returns an error when the filter contains an unsupported field.",
           "query": "query PaymentMethodTokens($query: SqlQuery, $limit: Int) {\n    paymentMethodTokens(query: $query, limit: $limit) {\n      items {\n        payment_method_id\n        merchant_uid\n        payment_type\n        last_four\n        card_brand\n        card_type\n        exp_date\n        full_name\n        is_active\n        wallet_type\n      }\n      total_row_count\n    }\n  }",
@@ -1807,7 +1878,97 @@
         "String"
       ],
       "isDeprecated": false,
-      "examples": [],
+      "examples": [
+        {
+          "name": "Read one payment method by its ID",
+          "description": "Reads one payment method directly by its id. This is the query to read a payment method back right after createPaymentMethod.",
+          "query": "query PaymentMethodToken($payment_method_id: String!) {\n  paymentMethodToken(payment_method_id: $payment_method_id) {\n    payment_method_id\n    merchant_uid\n    payment_type\n    last_four\n    card_brand\n    card_type\n    exp_date\n    full_name\n    is_active\n    wallet_type\n    created_row_at\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "payment_method_id": "ptl_pmt_101B3AMI3k5gQFhcPqa3So"
+          },
+          "response": {
+            "type": "success",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "paymentMethodToken": {
+                  "payment_method_id": "ptl_pmt_101B3AMI3k5gQFhcPqa3So",
+                  "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                  "payment_type": "CARD",
+                  "last_four": "5454",
+                  "card_brand": "MASTERCARD",
+                  "card_type": "BUSINESS_CREDIT",
+                  "exp_date": "1230",
+                  "full_name": "Pat Theodore",
+                  "is_active": true,
+                  "wallet_type": null,
+                  "created_row_at": "2026-11-04T16:52:32.779Z",
+                  "updated_row_at": "2026-11-04T16:52:32.779Z",
+                  "payor": {
+                    "payor_id": "ptl_pay_fVIll8ETlfzNyeSHETQsz"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "An ID that names no payment method",
+          "description": "An id that matches no payment method returns null with a CLIENT_ERROR. The paymentMethodTokens list, by contrast, returns an empty items array for the same id.",
+          "query": "query PaymentMethodToken($payment_method_id: String!) {\n  paymentMethodToken(payment_method_id: $payment_method_id) {\n    payment_method_id\n    merchant_uid\n    payment_type\n    last_four\n    card_brand\n    card_type\n    exp_date\n    full_name\n    is_active\n    wallet_type\n    created_row_at\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "payment_method_id": "ptl_pmt_90kLzXYQhHUJRMozS7EHQM"
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "paymentMethodToken": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "paymentMethodToken"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "payment method not found"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "An empty ID",
+          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
+          "query": "query PaymentMethodToken($payment_method_id: String!) {\n  paymentMethodToken(payment_method_id: $payment_method_id) {\n    payment_method_id\n    merchant_uid\n    payment_type\n    last_four\n    card_brand\n    card_type\n    exp_date\n    full_name\n    is_active\n    wallet_type\n    created_row_at\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
+          "variables": {
+            "payment_method_id": ""
+          },
+          "response": {
+            "type": "error",
+            "httpStatus": 200,
+            "body": {
+              "data": {
+                "paymentMethodToken": null
+              },
+              "errors": [
+                {
+                  "path": [
+                    "paymentMethodToken"
+                  ],
+                  "data": null,
+                  "errorType": "CLIENT_ERROR",
+                  "errorInfo": null,
+                  "message": "payment_method_id is required"
+                }
+              ]
+            }
+          }
+        }
+      ],
       "returnTypeString": "PaymentMethodToken"
     },
     "validatePaymentMethodOwnership": {
