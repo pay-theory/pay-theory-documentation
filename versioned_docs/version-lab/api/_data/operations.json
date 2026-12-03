@@ -94,34 +94,6 @@
               ]
             }
           }
-        },
-        {
-          "name": "An empty ID",
-          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
-          "query": "query Authorization($authorization_id: String!) {\n  authorization(authorization_id: $authorization_id) {\n    authorization_id\n    merchant_uid\n    amount\n    currency\n    status\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
-          "variables": {
-            "authorization_id": ""
-          },
-          "response": {
-            "type": "error",
-            "httpStatus": 200,
-            "body": {
-              "data": {
-                "authorization": null
-              },
-              "errors": [
-                {
-                  "path": [
-                    "authorization"
-                  ],
-                  "data": null,
-                  "errorType": "CLIENT_ERROR",
-                  "errorInfo": null,
-                  "message": "authorization_id is required"
-                }
-              ]
-            }
-          }
         }
       ],
       "returnTypeString": "Authorization"
@@ -465,34 +437,6 @@
                   "errorType": "CLIENT_ERROR",
                   "errorInfo": null,
                   "message": "dispute not found"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "An empty ID",
-          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
-          "query": "query Dispute($dispute_id: String!) {\n  dispute(dispute_id: $dispute_id) {\n    dispute_id\n    merchant_uid\n    amount\n    status\n    updated_row_at\n  }\n}",
-          "variables": {
-            "dispute_id": ""
-          },
-          "response": {
-            "type": "error",
-            "httpStatus": 200,
-            "body": {
-              "data": {
-                "dispute": null
-              },
-              "errors": [
-                {
-                  "path": [
-                    "dispute"
-                  ],
-                  "data": null,
-                  "errorType": "CLIENT_ERROR",
-                  "errorInfo": null,
-                  "message": "dispute_id is required"
                 }
               ]
             }
@@ -849,34 +793,6 @@
                   "errorType": "CLIENT_ERROR",
                   "errorInfo": null,
                   "message": "invoice not found"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "An empty ID",
-          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
-          "query": "query Invoice($invoice_id: String!) {\n  invoice(invoice_id: $invoice_id) {\n    invoice_id\n    merchant_uid\n    invoice_amount\n    status\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
-          "variables": {
-            "invoice_id": ""
-          },
-          "response": {
-            "type": "error",
-            "httpStatus": 200,
-            "body": {
-              "data": {
-                "invoice": null
-              },
-              "errors": [
-                {
-                  "path": [
-                    "invoice"
-                  ],
-                  "data": null,
-                  "errorType": "CLIENT_ERROR",
-                  "errorInfo": null,
-                  "message": "invoice_id is required"
                 }
               ]
             }
@@ -1598,34 +1514,6 @@
               ]
             }
           }
-        },
-        {
-          "name": "An empty ID",
-          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
-          "query": "query PaymentMethodToken($payment_method_id: String!) {\n  paymentMethodToken(payment_method_id: $payment_method_id) {\n    payment_method_id\n    merchant_uid\n    payment_type\n    last_four\n    card_brand\n    card_type\n    exp_date\n    full_name\n    is_active\n    wallet_type\n    created_row_at\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
-          "variables": {
-            "payment_method_id": ""
-          },
-          "response": {
-            "type": "error",
-            "httpStatus": 200,
-            "body": {
-              "data": {
-                "paymentMethodToken": null
-              },
-              "errors": [
-                {
-                  "path": [
-                    "paymentMethodToken"
-                  ],
-                  "data": null,
-                  "errorType": "CLIENT_ERROR",
-                  "errorInfo": null,
-                  "message": "payment_method_id is required"
-                }
-              ]
-            }
-          }
         }
       ],
       "returnTypeString": "PaymentMethodToken"
@@ -2182,34 +2070,6 @@
               ]
             }
           }
-        },
-        {
-          "name": "An empty ID",
-          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
-          "query": "query Payor($payor_id: String!) {\n  payor(payor_id: $payor_id) {\n    payor_id\n    merchant_uid\n    full_name\n    email\n    created_row_at\n    updated_row_at\n  }\n}",
-          "variables": {
-            "payor_id": ""
-          },
-          "response": {
-            "type": "error",
-            "httpStatus": 200,
-            "body": {
-              "data": {
-                "payor": null
-              },
-              "errors": [
-                {
-                  "path": [
-                    "payor"
-                  ],
-                  "data": null,
-                  "errorType": "CLIENT_ERROR",
-                  "errorInfo": null,
-                  "message": "payor_id is required"
-                }
-              ]
-            }
-          }
         }
       ],
       "returnTypeString": "Payor"
@@ -2527,34 +2387,6 @@
                   "errorType": "CLIENT_ERROR",
                   "errorInfo": null,
                   "message": "recurring payment not found"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "An empty ID",
-          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
-          "query": "query RecurringPayment($recurring_id: String!) {\n  recurringPayment(recurring_id: $recurring_id) {\n    recurring_id\n    merchant_uid\n    recurring_name\n    amount_per_payment\n    payment_interval\n    is_active\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n    payor {\n      payor_id\n    }\n  }\n}",
-          "variables": {
-            "recurring_id": ""
-          },
-          "response": {
-            "type": "error",
-            "httpStatus": 200,
-            "body": {
-              "data": {
-                "recurringPayment": null
-              },
-              "errors": [
-                {
-                  "path": [
-                    "recurringPayment"
-                  ],
-                  "data": null,
-                  "errorType": "CLIENT_ERROR",
-                  "errorInfo": null,
-                  "message": "recurring_id is required"
                 }
               ]
             }
@@ -3357,34 +3189,6 @@
                   "errorType": "CLIENT_ERROR",
                   "errorInfo": null,
                   "message": "transaction not found"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "An empty ID",
-          "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required.",
-          "query": "query Transaction($transaction_id: String!) {\n  transaction(transaction_id: $transaction_id) {\n    transaction_id\n    merchant_uid\n    gross_amount\n    currency\n    status\n    transaction_type\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
-          "variables": {
-            "transaction_id": ""
-          },
-          "response": {
-            "type": "error",
-            "httpStatus": 200,
-            "body": {
-              "data": {
-                "transaction": null
-              },
-              "errors": [
-                {
-                  "path": [
-                    "transaction"
-                  ],
-                  "data": null,
-                  "errorType": "CLIENT_ERROR",
-                  "errorInfo": null,
-                  "message": "transaction_id is required"
                 }
               ]
             }

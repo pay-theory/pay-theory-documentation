@@ -45,7 +45,9 @@
             },
             "errors": [
               {
-                "path": ["authorization"],
+                "path": [
+                  "authorization"
+                ],
                 "data": null,
                 "errorType": "CLIENT_ERROR",
                 "errorInfo": null,
@@ -55,32 +57,6 @@
           }
         },
         "description": "An id that matches no authorization returns null with a CLIENT_ERROR, not an empty result."
-      },
-      {
-        "name": "An empty ID",
-        "query": "query Authorization($authorization_id: String!) {\n  authorization(authorization_id: $authorization_id) {\n    authorization_id\n    merchant_uid\n    amount\n    currency\n    status\n    updated_row_at\n    payment_method {\n      payment_method_id\n    }\n  }\n}",
-        "variables": {
-          "authorization_id": ""
-        },
-        "response": {
-          "type": "error",
-          "httpStatus": 200,
-          "body": {
-            "data": {
-              "authorization": null
-            },
-            "errors": [
-              {
-                "path": ["authorization"],
-                "data": null,
-                "errorType": "CLIENT_ERROR",
-                "errorInfo": null,
-                "message": "authorization_id is required"
-              }
-            ]
-          }
-        },
-        "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required."
       }
     ]
   },
@@ -413,7 +389,7 @@
             ]
           }
         },
-        "description": "Returns an error when the amount is above this merchant’s maximum. Each merchant has its own limits."
+        "description": "Returns an error when the amount is above this merchant\u2019s maximum. Each merchant has its own limits."
       }
     ]
   },
@@ -509,7 +485,7 @@
             ]
           }
         },
-        "description": "Returns an error when the capture amount is above the authorization amount and allow_exceeded_amount isn’t true."
+        "description": "Returns an error when the capture amount is above the authorization amount and allow_exceeded_amount isn\u2019t true."
       },
       {
         "name": "Capture above the authorization amount",

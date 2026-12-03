@@ -51,7 +51,9 @@
             },
             "errors": [
               {
-                "path": ["paymentMethodToken"],
+                "path": [
+                  "paymentMethodToken"
+                ],
                 "data": null,
                 "errorType": "CLIENT_ERROR",
                 "errorInfo": null,
@@ -61,32 +63,6 @@
           }
         },
         "description": "An id that matches no payment method returns null with a CLIENT_ERROR. The paymentMethodTokens list, by contrast, returns an empty items array for the same id."
-      },
-      {
-        "name": "An empty ID",
-        "query": "query PaymentMethodToken($payment_method_id: String!) {\n  paymentMethodToken(payment_method_id: $payment_method_id) {\n    payment_method_id\n    merchant_uid\n    payment_type\n    last_four\n    card_brand\n    card_type\n    exp_date\n    full_name\n    is_active\n    wallet_type\n    created_row_at\n    updated_row_at\n    payor {\n      payor_id\n    }\n  }\n}",
-        "variables": {
-          "payment_method_id": ""
-        },
-        "response": {
-          "type": "error",
-          "httpStatus": 200,
-          "body": {
-            "data": {
-              "paymentMethodToken": null
-            },
-            "errors": [
-              {
-                "path": ["paymentMethodToken"],
-                "data": null,
-                "errorType": "CLIENT_ERROR",
-                "errorInfo": null,
-                "message": "payment_method_id is required"
-              }
-            ]
-          }
-        },
-        "description": "An empty id is rejected with a CLIENT_ERROR stating the id is required."
       }
     ]
   },
@@ -277,7 +253,7 @@
             }
           }
         },
-        "description": "An id that matches nothing returns an empty items array and total_row_count 0 — no error, unlike the single-item paymentMethodToken query."
+        "description": "An id that matches nothing returns an empty items array and total_row_count 0 \u2014 no error, unlike the single-item paymentMethodToken query."
       },
       {
         "name": "Invalid column",
