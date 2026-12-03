@@ -373,7 +373,6 @@ type Authorization @aws_lambda @aws_iam @aws_cognito_user_pools {
   metadata(query_list: [QueryPair]): AWSJSON
   "The payment method token object for the payment method that the authorization belongs to. More information on the payment method token object can be found here."
   payment_method(query_list: [QueryPair]): PaymentMethodToken!
-  processor: String
   "Custom defined value passed in as the reference for the authorization."
   reference: String
   "The Pay Theory unique identifier assigned to the sale that the authorization belongs to. Sales can be used to tie together multiple auths and captures."
@@ -1167,6 +1166,28 @@ enum CvvStatus {
   UNKNOWN
 }
 
+"Dashboard payment method data object."
+type DashboardPaymentMethodData @aws_lambda @aws_iam @aws_cognito_user_pools {
+  "The amount."
+  amount: String
+  "The count."
+  count: String
+}
+
+type DashboardTimeSeries @aws_lambda @aws_iam @aws_cognito_user_pools {
+  data_points: [DashboardTimeSeriesDataPoint]
+}
+
+type DashboardTimeSeriesDataPoint @aws_lambda @aws_iam @aws_cognito_user_pools {
+  date: String
+  amount: String
+}
+
+type DashboardTransactionCounts @aws_lambda @aws_iam @aws_cognito_user_pools {
+  current_count: String
+  previous_count: String
+}
+
 "Device object."
 type Device @aws_lambda @aws_iam @aws_cognito_user_pools {
   "Unique identifier for the device."
@@ -1175,16 +1196,10 @@ type Device @aws_lambda @aws_iam @aws_cognito_user_pools {
   device_description: String
   "The device name."
   device_name: String
-  "The device properties."
-  device_properties: AWSJSON
   "Whether this is active."
   is_active: Boolean
   "Pay Theory unique identifier for the merchant."
   merchant_uid: String
-  "The processor."
-  processor: String
-  "Unique identifier for the processor device."
-  processor_device_id: String
 }
 
 "Paginated list of device."
@@ -1213,6 +1228,8 @@ input DigitalWalletInput {
 type Dispute @aws_lambda @aws_iam @aws_cognito_user_pools {
   "The amount of the transaction in dispute."
   amount: Int
+  "The currency of the disputed amount."
+  currency: String
   "The date the dispute was created."
   dispute_date: AWSDateTime
   "The Pay Theory unique dispute identifier."
@@ -1229,6 +1246,8 @@ type Dispute @aws_lambda @aws_iam @aws_cognito_user_pools {
   reason: DisputeReason
   "A more detailed reason provided by the card issuer for the dispute."
   reason_message: String
+  "The settlement batch number associated with the dispute."
+  settlement_batch: Int
   "The settlement batch number where funds were deposited into the merchants account if a dispute is WON."
   settlement_deposit_batch: String
   "The settlement batch number where funds were withdrawn from the merchants account for the dispute."
@@ -1276,8 +1295,6 @@ directive @docIgnore on FIELD_DEFINITION | ARGUMENT_DEFINITION | INPUT_FIELD_DEF
 
 directive @docPriority(level: Int!) on FIELD_DEFINITION
 
-directive @docTags(tags: [String!]!) on FIELD_DEFINITION
-
 "One nested field argument to document for an operation."
 input DocNestedArg {
   "Path from the operation return type to the field argument."
@@ -1287,6 +1304,8 @@ input DocNestedArg {
 }
 
 directive @docNestedArgs(args: [DocNestedArg!]!) on FIELD_DEFINITION
+
+directive @docTags(tags: [String!]!) on FIELD_DEFINITION
 
 "Document object."
 type Document @aws_lambda @aws_iam @aws_cognito_user_pools {
@@ -1308,6 +1327,18 @@ input DocumentInput {
   mime_type: String!
   "The name."
   name: String!
+}
+
+"Possible values for evidence status."
+enum EvidenceStatus {
+  "Represents canceled."
+  CANCELED
+  "Represents failed."
+  FAILED
+  "Represents pending."
+  PENDING
+  "Represents succeeded."
+  SUCCEEDED
 }
 
 "This object is used to calculate the fees that are charged to the payor. card, ach, and cash are the main fee objects that are used to calculate the fees for each transaction type."
@@ -1529,6 +1560,44 @@ enum HealthExpenseType {
   VISION
 }
 
+"Payment creation record found by idempotency key."
+type IdempotencyLookup @aws_lambda @aws_iam @aws_cognito_user_pools {
+  "The Pay Theory unique identifier for the merchant that owns the idempotency key."
+  merchant_uid: String!
+  "The payment creation operation the key was scoped to."
+  operation: IdempotencyOperation!
+  "The status of the retained idempotency record."
+  idempotency_status: IdempotencyStatus!
+  "The Pay Theory unique identifier for the matching transaction, when the key was used with createTransaction."
+  transaction_id: String
+  "The matching transaction, when it has been created."
+  transaction: Transaction
+  "The Pay Theory unique identifier for the matching authorization, when the key was used with createAuthorization."
+  authorization_id: String
+  "The matching authorization, when it has been created."
+  authorization: Authorization
+  "The time until which the original request may still be considered in progress."
+  locked_until: AWSDateTime
+  "The time after which the idempotency record is no longer retained."
+  expires_at: AWSDateTime
+}
+
+"Operations that support idempotency lookups."
+enum IdempotencyOperation {
+  "Lookup an idempotency key used with createAuthorization."
+  CREATE_AUTHORIZATION
+  "Lookup an idempotency key used with createTransaction."
+  CREATE_TRANSACTION
+}
+
+"Status of a retained idempotency ledger record."
+enum IdempotencyStatus {
+  "The original request is still being processed."
+  IN_PROGRESS
+  "The original request completed and has a linked payment resource."
+  COMPLETED
+}
+
 "Instruction object."
 type Instruction @aws_lambda @aws_iam @aws_cognito_user_pools {
   "The unique instruction identifier."
@@ -1559,44 +1628,6 @@ enum InstructionStatus {
   PENDING
   "The instruction was processed successfully."
   PROCESSED
-}
-
-"Operations that can be checked with idempotencyLookup."
-enum IdempotencyOperation {
-  "Look up a key used with createAuthorization."
-  CREATE_AUTHORIZATION
-  "Look up a key used with createTransaction."
-  CREATE_TRANSACTION
-}
-
-"Status of a retained idempotency record."
-enum IdempotencyStatus {
-  "The original request is still being processed."
-  IN_PROGRESS
-  "The original request completed and has a linked payment resource."
-  COMPLETED
-}
-
-"Payment creation record found by idempotency key."
-type IdempotencyLookup @aws_lambda @aws_iam @aws_cognito_user_pools {
-  "The Pay Theory unique identifier for the merchant that owns the idempotency key."
-  merchant_uid: String!
-  "The payment creation operation the key was scoped to."
-  operation: IdempotencyOperation!
-  "The status of the retained idempotency record."
-  idempotency_status: IdempotencyStatus!
-  "The Pay Theory unique identifier for the matching transaction, when the key was used with createTransaction."
-  transaction_id: String
-  "The matching transaction, when it has been created."
-  transaction: Transaction
-  "The Pay Theory unique identifier for the matching authorization, when the key was used with createAuthorization."
-  authorization_id: String
-  "The matching authorization, when it has been created."
-  authorization: Authorization
-  "The time until which the original request may still be considered in progress."
-  locked_until: AWSDateTime
-  "The time after which the idempotency record is no longer retained."
-  expires_at: AWSDateTime
 }
 
 "Invoices are used to create a payment request that can be sent to a payor."
@@ -1639,6 +1670,8 @@ type Invoice @aws_lambda @aws_iam @aws_cognito_user_pools {
   status: InvoiceStatus
   "The total amount that has been paid toward the invoice."
   total_paid_amount: Int
+  "The date and time the invoice was last updated."
+  updated_row_at: AWSDateTime
 }
 
 "Input for invoice creation."
@@ -1745,32 +1778,26 @@ input InvoiceUpdateInput {
   settings: InvoiceSettingsInput
 }
 
-"A JWK is a JSON Web Key."
+"Public Ed25519 material for the partner and environment that signed a webhook."
 type JWK @aws_lambda @aws_iam @aws_cognito_user_pools {
-  "The curve used for the JWK."
-  crv: String
-  "The key type used for the JWK."
-  kty: String
-  "The x coordinate used for the JWK."
-  x: String
-  "The y coordinate used for the JWK."
-  y: String
-  "The use of the JWK."
-  use: String
-  "The algorithm used for the JWK."
-  alg: String
-  "The key id used for the JWK."
-  kid: String
+  "The EdDSA algorithm identifier."
+  alg: String!
+  "The Ed25519 curve identifier."
+  crv: String!
+  "The identifier sent in the webhook signature key ID header."
+  kid: String!
+  "The OKP key type identifier."
+  kty: String!
+  "The signature-use identifier."
+  use: String!
+  "The base64url-encoded public key."
+  x: String!
 }
 
-"A JWKS is a JSON Web Key Set."
+"The public verification keys for this authenticated partner and environment."
 type JWKS @aws_lambda @aws_iam @aws_cognito_user_pools {
-  "The URI of the JWKS."
-  jwks_uri: String
-  "The issuer of the JWKS."
-  issuer: String
-  "The keys in the JWKS."
-  keys: [JWK]
+  "Public keys that can verify webhook deliveries from this environment."
+  keys: [JWK!]!
 }
 
 "Level3 data line item object."
@@ -1930,6 +1957,812 @@ type Merchant @aws_lambda @aws_iam @aws_cognito_user_pools {
   settings: MerchantSettings
   "Whether the merchant has submitted their onboarding information."
   submitted_onboarding: Boolean
+}
+
+"Current mutable application. Owners and files have dedicated detail queries."
+type MerchantApplication @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity!
+  business_contact: MerchantApplicationBusinessContact
+  business_details: MerchantApplicationBusinessDetails
+  processing: MerchantApplicationProcessing
+  owner_ids: [ID!]!
+  bank_details: [MerchantApplicationBankAccount!]!
+  file_ids: [ID!]!
+  "Current targets/statuses only, not attempt history or routing configuration."
+  processor_statuses: [MerchantApplicationProcessorStatus!]!
+}
+
+type MerchantApplicationAddress @aws_lambda @aws_iam @aws_cognito_user_pools {
+  line1: String
+  line2: String
+  city: String
+  region: String
+  postal_code: String
+  country: String
+}
+
+input MerchantApplicationAddressInput {
+  line1: String
+  line2: String
+  city: String
+  region: String
+  postal_code: String
+  "ISO 3166-1 alpha-3; follows the supplied Go Address field."
+  country: String
+}
+
+"One acceptance event. IP/user agent are caller-supplied, not connection-derived."
+input MerchantApplicationAttestationsInput {
+  credit_check_allowed: Boolean!
+  merchant_agreement_accepted: Boolean!
+  ip_address: AWSIPAddress!
+  user_agent: String!
+}
+
+type MerchantApplicationBankAccount @aws_lambda @aws_iam @aws_cognito_user_pools {
+  bank_id: ID!
+  revision: ID!
+  account_holder_name: String
+  account_type: MerchantApplicationBankAccountType
+  account_uses: [MerchantApplicationBankAccountUse!]
+  routing_bank_code: String
+  institution_number: String
+  transit_number: String
+  bank_name: String
+  account_number_last_four: String
+}
+
+input MerchantApplicationBankAccountInput {
+  account_holder_name: String
+  account_type: MerchantApplicationBankAccountType
+  account_uses: [MerchantApplicationBankAccountUse!]
+  routing_bank_code: String
+  institution_number: String
+  transit_number: String
+  bank_name: String
+  "Full write-only value; null detaches the master reference, not secure storage."
+  account_number: String
+}
+
+type MerchantApplicationBankAccountRemoveResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  bank_id: ID
+  errors: [MerchantApplicationError!]!
+}
+
+type MerchantApplicationBankAccountSaveResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  bank_account: MerchantApplicationBankAccount
+  errors: [MerchantApplicationError!]!
+}
+
+enum MerchantApplicationBankAccountType {
+  BUSINESS_CHECKING
+  BUSINESS_SAVINGS
+  PERSONAL_CHECKING
+  PERSONAL_SAVINGS
+}
+
+enum MerchantApplicationBankAccountUse {
+  CHARGEBACK
+  CREDIT
+  DEBIT
+}
+
+type MerchantApplicationBusinessContact @aws_lambda @aws_iam @aws_cognito_user_pools {
+  section: MerchantApplicationSection!
+  revision: ID!
+  business_phone: AWSPhone
+  business_url: AWSURL
+  physical_address: MerchantApplicationAddress
+}
+
+"All business fields are optional patches: omission preserves, null clears."
+input MerchantApplicationBusinessContactInput {
+  business_phone: AWSPhone
+  business_url: AWSURL
+  physical_address: MerchantApplicationAddressInput
+}
+
+type MerchantApplicationBusinessContactSaveResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  business_contact: MerchantApplicationBusinessContact
+  errors: [MerchantApplicationError!]!
+}
+
+type MerchantApplicationBusinessDetails @aws_lambda @aws_iam @aws_cognito_user_pools {
+  section: MerchantApplicationSection!
+  revision: ID!
+  legal_business_name: String
+  doing_business_as: String
+  business_type: MerchantApplicationBusinessType
+  ownership_type: MerchantApplicationOwnershipType
+  incorporation_date: AWSDate
+  incorporation_region: String
+  business_tax_id_last_four: String
+  mcc: String
+  products_services_sold: String
+  business_description: String
+}
+
+input MerchantApplicationBusinessDetailsInput {
+  legal_business_name: String
+  doing_business_as: String
+  business_type: MerchantApplicationBusinessType
+  ownership_type: MerchantApplicationOwnershipType
+  incorporation_date: AWSDate
+  incorporation_region: String
+  "Full write-only value; create a new secure record, never log or return it."
+  business_tax_id: String
+  mcc: String
+  products_services_sold: String
+  business_description: String
+}
+
+type MerchantApplicationBusinessDetailsSaveResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  business_details: MerchantApplicationBusinessDetails
+  errors: [MerchantApplicationError!]!
+}
+
+"Business classifications from the supplied Go BusinessType constants."
+enum MerchantApplicationBusinessType {
+  CORP
+  GOV
+  INTERNATIONAL
+  LLC
+  PARTNERSHIP
+  SOLE_PROPRIETORSHIP
+  TAX_EXEMPT
+  TRUST
+}
+
+type MerchantApplicationCardChannelDistribution @aws_lambda @aws_iam @aws_cognito_user_pools {
+  card_present_percent: Int
+  ecommerce_percent: Int
+}
+
+input MerchantApplicationCardChannelDistributionInput {
+  card_present_percent: Int
+  ecommerce_percent: Int
+}
+
+"Does not upload bytes; conditionally accepts an already scanned document version."
+input MerchantApplicationCompleteDocumentUploadInput {
+  merchant_uid: ID!
+  application_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+  update_request: MerchantApplicationUpdateRequestReferenceInput
+  document_version_id: ID!
+}
+
+"Onboarding authorizes every entry; document-service ownership is server-derived."
+input MerchantApplicationCreateDocumentUploadSessionsInput {
+  merchant_uid: ID!
+  application_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+  "Required when fulfilling the active staff-requested update set."
+  update_request: MerchantApplicationUpdateRequestReferenceInput
+  documents: [MerchantApplicationDocumentUploadInput!]!
+}
+
+"Create identity only; business fields are saved through section/object mutations."
+input MerchantApplicationCreateInput {
+  merchant_uid: ID!
+  idempotency_key: String!
+}
+
+"Exactly one outcome: application on success, nonempty errors on failure."
+type MerchantApplicationCreateResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  errors: [MerchantApplicationError!]!
+}
+
+type MerchantApplicationCustomerTypeDistribution @aws_lambda @aws_iam @aws_cognito_user_pools {
+  business_to_business_percent: Int
+  business_to_consumer_percent: Int
+  other_percent: Int
+}
+
+input MerchantApplicationCustomerTypeDistributionInput {
+  business_to_business_percent: Int
+  business_to_consumer_percent: Int
+  other_percent: Int
+}
+
+"Technical delivery progress, separate from underwriting and overall review."
+enum MerchantApplicationDeliveryStatus {
+  PENDING
+  IN_PROGRESS
+  RETRY_PENDING
+  COMPLETED
+  PAUSED
+}
+
+type MerchantApplicationDeliveryTimingDistribution @aws_lambda @aws_iam @aws_cognito_user_pools {
+  same_day_percent: Int
+  one_to_seven_percent: Int
+  eight_to_fourteen_percent: Int
+  fifteen_to_thirty_percent: Int
+  over_thirty_percent: Int
+}
+
+input MerchantApplicationDeliveryTimingDistributionInput {
+  same_day_percent: Int
+  one_to_seven_percent: Int
+  eight_to_fourteen_percent: Int
+  fifteen_to_thirty_percent: Int
+  over_thirty_percent: Int
+}
+
+"Issued only for the exact authorized AVAILABLE version."
+type MerchantApplicationDocumentDownload @aws_lambda @aws_iam @aws_cognito_user_pools {
+  download_url: AWSURL!
+  download_method: String!
+  required_headers: [MerchantApplicationDocumentHeader!]!
+  expires_at: AWSDateTime!
+}
+
+"Filters only narrow the authorized application scope; they never grant access."
+input MerchantApplicationDocumentFilterInput {
+  subject_type: MerchantApplicationSubjectType
+  subject_id: ID
+  remediation_id: ID
+  document_type: String
+}
+
+type MerchantApplicationDocumentHeader @aws_lambda @aws_iam @aws_cognito_user_pools {
+  name: String!
+  value: String!
+}
+
+"Document-service processing state projected without internal scan details."
+enum MerchantApplicationDocumentStatus {
+  PENDING_UPLOAD
+  SCANNING
+  AVAILABLE
+  SCAN_FAILED
+  REJECTED
+}
+
+type MerchantApplicationDocumentUploadCompletionResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  document: MerchantApplicationDocumentVersion
+  errors: [MerchantApplicationError!]!
+}
+
+"One new file or replacement version; no raw bytes, owner_type, or delete flag."
+input MerchantApplicationDocumentUploadInput {
+  "Supply only for replacement of a verified document in this application."
+  document_id: ID
+  "Reissue an authorized pending upload for this version instead of creating one."
+  resume_document_version_id: ID
+  document_type: String!
+  subject_type: MerchantApplicationSubjectType!
+  "Required for OWNER/BANK; APPLICATION/BUSINESS resolves from application scope."
+  subject_id: ID
+  "Required for a staff-requested document task; validated against update_request."
+  remediation_id: ID
+  original_filename: String!
+  content_type: String!
+  size_bytes: Int!
+}
+
+"Short-lived capability for a guarded pending upload, not permission to attach it."
+type MerchantApplicationDocumentUploadSession @aws_lambda @aws_iam @aws_cognito_user_pools {
+  document: MerchantApplicationDocumentVersion!
+  upload_url: AWSURL!
+  upload_method: String!
+  required_headers: [MerchantApplicationDocumentHeader!]!
+  expires_at: AWSDateTime!
+}
+
+type MerchantApplicationDocumentUploadSessionsResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  "Input order on success; null on an operation failure, never partial success."
+  sessions: [MerchantApplicationDocumentUploadSession!]
+  errors: [MerchantApplicationError!]!
+}
+
+"Scoped document metadata; no storage keys, internal scan payloads, or raw content."
+type MerchantApplicationDocumentVersion @aws_lambda @aws_iam @aws_cognito_user_pools {
+  document_id: ID!
+  document_version_id: ID!
+  document_type: String!
+  subject_type: MerchantApplicationSubjectType!
+  subject_id: ID!
+  remediation_id: ID
+  status: MerchantApplicationDocumentStatus!
+  "True only after guarded completion associates this version with working data."
+  is_attached: Boolean!
+  original_filename: String
+  content_type: String
+  size_bytes: Int
+  created_at: AWSDateTime!
+}
+
+"Pending versions expose safe status but never an unscanned download."
+type MerchantApplicationDocumentVersionResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application_id: ID!
+  document: MerchantApplicationDocumentVersion!
+  download: MerchantApplicationDocumentDownload
+}
+
+"Expected domain failure. Unexpected/transport failures can use GraphQL errors."
+type MerchantApplicationError @aws_lambda @aws_iam @aws_cognito_user_pools {
+  code: MerchantApplicationErrorCode!
+  message: String!
+  issues: [MerchantApplicationIssue!]!
+  "Authorized revision-conflict context, where known."
+  current_revision: ID
+  "Present for authorized duplicate-key conflicts when the ledger is available."
+  operation: MerchantApplicationOperationSummary
+}
+
+enum MerchantApplicationErrorCode {
+  INVALID_INPUT
+  VALIDATION_FAILED
+  UNAUTHORIZED
+  FORBIDDEN
+  ONBOARDING_API_DISABLED
+  NOT_FOUND
+  ALREADY_EXISTS
+  REVISION_CONFLICT
+  IDEMPOTENCY_KEY_ALREADY_USED
+  IDEMPOTENCY_KEY_PAYLOAD_MISMATCH
+  INVALID_STATE
+  APPLICATION_LOCKED
+  FIELD_NOT_EDITABLE
+  DOCUMENT_NOT_READY
+  DEPENDENCY_UNAVAILABLE
+  INTERNAL_ERROR
+}
+
+"Exact document-version reference; metadata/content stay in document-service."
+type MerchantApplicationFileReference @aws_lambda @aws_iam @aws_cognito_user_pools {
+  document_id: ID!
+  document_version_id: ID!
+}
+
+type MerchantApplicationFiles @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application_id: ID!
+  application_revision: ID
+  files: [MerchantApplicationDocumentVersion!]!
+}
+
+"Application-wide revision and lifecycle; never contains DynamoDB keys."
+type MerchantApplicationIdentity @aws_lambda @aws_iam @aws_cognito_user_pools {
+  merchant_uid: ID!
+  application_id: ID!
+  revision: ID!
+  status: MerchantApplicationStatus!
+  is_locked: Boolean!
+  active_update_request: MerchantApplicationUpdateRequestReference
+}
+
+type MerchantApplicationIssue @aws_lambda @aws_iam @aws_cognito_user_pools {
+  code: MerchantApplicationIssueCode!
+  message: String!
+  location: MerchantApplicationIssueLocation!
+  "Other fields participating in an invariant, such as the shared maximum."
+  related_locations: [MerchantApplicationIssueLocation!]!
+}
+
+"Stable issue categories; messages never echo sensitive values."
+enum MerchantApplicationIssueCode {
+  REQUIRED
+  INVALID_FORMAT
+  OUT_OF_RANGE
+  INCONSISTENT_VALUES
+  FIELD_NOT_EDITABLE
+  DOCUMENT_REQUIRED
+  DOCUMENT_UNAVAILABLE
+  DOCUMENT_MISMATCH
+}
+
+"Canonical field path plus stable object/task IDs, never an array index or URL."
+type MerchantApplicationIssueLocation @aws_lambda @aws_iam @aws_cognito_user_pools {
+  "For example processing.average_card_amount or owners.address.postal_code."
+  field_path: String
+  subject_type: MerchantApplicationSubjectType
+  "Owner/bank/application ID as appropriate to subject_type."
+  subject_id: ID
+  "Existing remediation task ID; absent for ordinary field errors."
+  remediation_id: ID
+  "Known document IDs only; a missing upload has no document IDs yet."
+  document_id: ID
+  document_version_id: ID
+  "Identifies a baseline required document even without a staff-created task."
+  document_type: String
+}
+
+type MerchantApplicationOperation @aws_lambda @aws_iam @aws_cognito_user_pools {
+  merchant_uid: ID!
+  "May be absent for an in-progress creation before an application is linked."
+  application_id: ID
+  operation: MerchantApplicationOperationName!
+  status: MerchantApplicationOperationStatus!
+  committed_application_revision: ID
+  resources: [MerchantApplicationOperationResource!]!
+  "Safe terminal rejection details; required by the resolver for REJECTED, null otherwise."
+  error: MerchantApplicationError
+}
+
+"Creation lookup omits application_id; all other operations require it."
+input MerchantApplicationOperationLookupInput {
+  merchant_uid: ID!
+  application_id: ID
+  operation: MerchantApplicationOperationName!
+  idempotency_key: String!
+}
+
+"Mutation names double as the operation lookup's explicit scope."
+enum MerchantApplicationOperationName {
+  createMerchantApplication
+  saveMerchantApplicationBusinessContact
+  saveMerchantApplicationBusinessDetails
+  saveMerchantApplicationProcessing
+  saveMerchantApplicationOwner
+  removeMerchantApplicationOwner
+  saveMerchantApplicationBankAccount
+  removeMerchantApplicationBankAccount
+  createMerchantApplicationDocumentUploadSessions
+  completeMerchantApplicationDocumentUpload
+  submitMerchantApplication
+}
+
+"Pay Theory domain identity only; never a secure-value or processor-issued ID."
+type MerchantApplicationOperationResource @aws_lambda @aws_iam @aws_cognito_user_pools {
+  resource_type: MerchantApplicationOperationResourceType!
+  resource_id: ID!
+  "Canonical target only for a PROCESSOR_ATTEMPT resource."
+  processor: MerchantApplicationProcessor
+}
+
+enum MerchantApplicationOperationResourceType {
+  APPLICATION
+  OWNER
+  BANK
+  PROCESSOR_ATTEMPT
+  UPDATE_REQUEST
+  DOCUMENT_VERSION
+}
+
+"Shared merchant/admin ledger states; completion means API durability, not processor approval."
+enum MerchantApplicationOperationStatus {
+  "Reserved with no terminal outcome; not proof an execution is currently active."
+  IN_PROGRESS
+  COMPLETED
+  "Definitively ended without committing the intended business change."
+  REJECTED
+}
+
+"Conflict context without attempt/resource IDs; use the operation lookup for links."
+type MerchantApplicationOperationSummary @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application_id: ID
+  operation: MerchantApplicationOperationName!
+  status: MerchantApplicationOperationStatus!
+  committed_application_revision: ID
+}
+
+"Current merchant-owner attachment, not a global cross-merchant owner view."
+type MerchantApplicationOwner @aws_lambda @aws_iam @aws_cognito_user_pools {
+  owner_id: ID!
+  revision: ID!
+  first_name: String
+  middle_name: String
+  last_name: String
+  email: AWSEmail
+  phone: AWSPhone
+  title: String
+  position: MerchantApplicationOwnerPosition
+  date_of_birth: AWSDate
+  nationality: String
+  address: MerchantApplicationAddress
+  ownership_percent: Int
+  primary_owner: Boolean
+  owner_tax_id_last_four: String
+}
+
+input MerchantApplicationOwnerInput {
+  first_name: String
+  middle_name: String
+  last_name: String
+  email: AWSEmail
+  phone: AWSPhone
+  title: String
+  position: MerchantApplicationOwnerPosition
+  date_of_birth: AWSDate
+  nationality: String
+  address: MerchantApplicationAddressInput
+  ownership_percent: Int
+  primary_owner: Boolean
+  "Full write-only value; never accept a mask or existing secure reference."
+  owner_tax_id: String
+}
+
+enum MerchantApplicationOwnerPosition {
+  CEO
+  CFO
+  COO
+  DIRECTOR
+  MEMBER_LLC
+  OTHER
+  OWNER
+  PARTNER
+  PRESIDENT
+  SECRETARY
+  SOLE_PROPRIETOR
+  TREASURER
+  VICE_PRESIDENT
+}
+
+type MerchantApplicationOwnerRemoveResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  owner_id: ID
+  errors: [MerchantApplicationError!]!
+}
+
+"The query returns null, not a wrapper with a null owner, when absent."
+type MerchantApplicationOwnerResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application_id: ID!
+  application_revision: ID!
+  owner: MerchantApplicationOwner!
+}
+
+type MerchantApplicationOwners @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application_id: ID!
+  "Null if the authorized application does not exist."
+  application_revision: ID
+  owners: [MerchantApplicationOwner!]!
+}
+
+type MerchantApplicationOwnerSaveResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  owner: MerchantApplicationOwner
+  errors: [MerchantApplicationError!]!
+}
+
+enum MerchantApplicationOwnershipType {
+  PRIVATE
+  PUBLIC
+}
+
+"All five amounts are integer minor-unit strings, never floats or major units."
+type MerchantApplicationProcessing @aws_lambda @aws_iam @aws_cognito_user_pools {
+  section: MerchantApplicationSection!
+  revision: ID!
+  annual_card_volume: String
+  average_card_amount: String
+  annual_ach_volume: String
+  average_ach_amount: String
+  max_transaction_amount: String
+  statement_descriptor: String
+  refund_policy: MerchantApplicationRefundPolicy
+  previously_accepted_cards: Boolean
+  card_channel_distribution: MerchantApplicationCardChannelDistribution
+  customer_type_distribution: MerchantApplicationCustomerTypeDistribution
+  delivery_timing_distribution: MerchantApplicationDeliveryTimingDistribution
+}
+
+"Money is nonnegative integer minor units encoded as base-10 int64 strings."
+input MerchantApplicationProcessingInput {
+  annual_card_volume: String
+  average_card_amount: String
+  annual_ach_volume: String
+  average_ach_amount: String
+  max_transaction_amount: String
+  statement_descriptor: String
+  refund_policy: MerchantApplicationRefundPolicy
+  previously_accepted_cards: Boolean
+  card_channel_distribution: MerchantApplicationCardChannelDistributionInput
+  customer_type_distribution: MerchantApplicationCustomerTypeDistributionInput
+  delivery_timing_distribution: MerchantApplicationDeliveryTimingDistributionInput
+}
+
+type MerchantApplicationProcessingSaveResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  processing: MerchantApplicationProcessing
+  errors: [MerchantApplicationError!]!
+}
+
+"Canonical onboarding targets; these are not processor-issued merchant IDs."
+enum MerchantApplicationProcessor {
+  FINIX
+  EXCHANGE
+  AUTH_NET
+  NMI
+}
+
+"Draft public projection vocabulary; adapter mappings require implementation tests."
+enum MerchantApplicationProcessorReviewStatus {
+  PENDING
+  IN_REVIEW
+  REQUIRES_ACTION
+  APPROVED
+  DECLINED
+  CANCELLED
+  UNKNOWN
+}
+
+"Safe current processor status; all required processor approvals also approve the application."
+type MerchantApplicationProcessorStatus @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application_id: ID!
+  processor: MerchantApplicationProcessor!
+  review_status: MerchantApplicationProcessorReviewStatus!
+  delivery_status: MerchantApplicationDeliveryStatus!
+  updated_at: AWSDateTime!
+}
+
+enum MerchantApplicationRefundPolicy {
+  EXCHANGE
+  NONE
+  OTHER
+  THIRTY
+}
+
+"One staff-created field or document requirement; remediation_id is its task ID."
+type MerchantApplicationRemediation @aws_lambda @aws_iam @aws_cognito_user_pools {
+  remediation_id: ID!
+  revision: ID!
+  kind: MerchantApplicationRemediationKind!
+  location: MerchantApplicationIssueLocation!
+  "Merchant-facing document-request explanation; field tasks use their indicators. Never internal notes or sensitive values."
+  message: String
+  "Document-service type, populated for document tasks only."
+  document_type: String
+  replacement_document: MerchantApplicationFileReference
+  fulfillment_document: MerchantApplicationFileReference
+  "Satisfaction of the task, not staff approval or an overall status change."
+  fulfilled: Boolean!
+}
+
+enum MerchantApplicationRemediationKind {
+  FIELD
+  DOCUMENT
+}
+
+"Active correction set; no request yields null request and an empty list."
+type MerchantApplicationRemediations @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application_id: ID!
+  application_revision: ID
+  request: MerchantApplicationUpdateRequestReference
+  remediations: [MerchantApplicationRemediation!]!
+}
+
+input MerchantApplicationRemoveBankAccountInput {
+  merchant_uid: ID!
+  application_id: ID!
+  bank_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+}
+
+input MerchantApplicationRemoveOwnerInput {
+  merchant_uid: ID!
+  application_id: ID!
+  owner_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+}
+
+"Omit bank_id and use revision 0 to create; otherwise update the attached bank."
+input MerchantApplicationSaveBankAccountInput {
+  merchant_uid: ID!
+  application_id: ID!
+  bank_id: ID
+  expected_revision: ID!
+  idempotency_key: String!
+  data: MerchantApplicationBankAccountInput!
+}
+
+"Revision 0 conditionally creates an absent section; otherwise match its revision."
+input MerchantApplicationSaveBusinessContactInput {
+  merchant_uid: ID!
+  application_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+  data: MerchantApplicationBusinessContactInput!
+}
+
+input MerchantApplicationSaveBusinessDetailsInput {
+  merchant_uid: ID!
+  application_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+  data: MerchantApplicationBusinessDetailsInput!
+}
+
+"Omit owner_id and use revision 0 to create; otherwise update the attached owner."
+input MerchantApplicationSaveOwnerInput {
+  merchant_uid: ID!
+  application_id: ID!
+  owner_id: ID
+  expected_revision: ID!
+  idempotency_key: String!
+  data: MerchantApplicationOwnerInput!
+}
+
+input MerchantApplicationSaveProcessingInput {
+  merchant_uid: ID!
+  application_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+  data: MerchantApplicationProcessingInput!
+}
+
+"Logical section identity, not a DynamoDB key."
+enum MerchantApplicationSection {
+  BUSINESS_CONTACT
+  BUSINESS_DETAILS
+  PROCESSING
+}
+
+"Overall review state; all required processor approvals also approve the application."
+enum MerchantApplicationStatus {
+  INVITED
+  STARTED
+  SUBMITTED
+  NEEDS_INFO
+  APPROVED
+  DECLINED
+}
+
+enum MerchantApplicationSubjectType {
+  APPLICATION
+  BUSINESS
+  OWNER
+  BANK
+}
+
+"Durable acceptance only; no processor attempt IDs or processor-issued IDs."
+type MerchantApplicationSubmissionResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  completed_update_request_id: ID
+  errors: [MerchantApplicationError!]!
+}
+
+"Finalize saved data. The backend derives the workflow and processor targets."
+input MerchantApplicationSubmitInput {
+  merchant_uid: ID!
+  application_id: ID!
+  expected_revision: ID!
+  idempotency_key: String!
+  "Required for requested updates; absent for initial submission."
+  update_request: MerchantApplicationUpdateRequestReferenceInput
+  "Required on first acceptance; later completions reuse the retained evidence."
+  attestations: MerchantApplicationAttestationsInput
+}
+
+"Version of the complete staff-selected requirement set, not one upload task."
+type MerchantApplicationUpdateRequestReference @aws_lambda @aws_iam @aws_cognito_user_pools {
+  request_id: ID!
+  revision: ID!
+}
+
+"Identify and revision-guard the complete active set of staff-requested changes."
+input MerchantApplicationUpdateRequestReferenceInput {
+  request_id: ID!
+  expected_revision: ID!
+}
+
+"Validate saved business data and supplied or previously accepted attestations."
+input MerchantApplicationValidateInput {
+  merchant_uid: ID!
+  application_id: ID!
+  expected_revision: ID!
+  "Checked without persistence; required when no accepted evidence exists yet."
+  attestations: MerchantApplicationAttestationsInput
+}
+
+"Validation issues are data-quality results; errors mean validation could not run."
+type MerchantApplicationValidationResult @aws_lambda @aws_iam @aws_cognito_user_pools {
+  application: MerchantApplicationIdentity
+  is_valid: Boolean!
+  issues: [MerchantApplicationIssue!]!
+  errors: [MerchantApplicationError!]!
 }
 
 "Merchant onboarding object."
@@ -2093,12 +2926,16 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     "Pay Theory unique identifier for the merchant."
     merchant_uid: ID!
   ): Instruction @docGroup(name: "Settlement", sidebarTitle: "Cancel Settlement Instruction")
-  "Creates an authorization for a merchant. With a non-empty idempotency_key, retrying the same request returns the original authorization, including a failed result. Reusing the key with changed request details returns a conflict. Concurrent requests with the same key create one authorization."
+  "Attach an AVAILABLE version after rechecking lock, scope, request, and revision."
+  completeMerchantApplicationDocumentUpload(input: MerchantApplicationCompleteDocumentUploadInput!): MerchantApplicationDocumentUploadCompletionResult!
+  "This mutation will create a new authorization for a merchant."
   createAuthorization(
     "The Pay Theory unique identifier assigned to the merchant that the authorization belongs to."
     merchant_uid: String!
-    "Optional caller-provided key for identifying retries of this authorization request."
+    "Caller-provided key used to prevent duplicate authorization creation for the same merchant and operation."
     idempotency_key: String
+    "Caller-provided statement descriptor. Pay Theory prepends PT* after validation."
+    statement_descriptor: String
     "The Pay Theory unique identifier assigned to the sale that the authorization belongs to. Sales can be used to tie together multiple auths and captures."
     sale_id: String
     "The amount of the authorization in cents."
@@ -2186,6 +3023,10 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The metadata that will be set on the Merchant."
     metadata: AWSJSON
   ): ListMerchant @docGroup(name: "Merchant", sidebarTitle: "Create Merchant") @docPriority(level: 3)
+  "Create an unlocked application for an existing merchant."
+  createMerchantApplication(input: MerchantApplicationCreateInput!): MerchantApplicationCreateResult!
+  "Authorize and prepare uploads/replacements through the onboarding backend."
+  createMerchantApplicationDocumentUploadSessions(input: MerchantApplicationCreateDocumentUploadSessionsInput!): MerchantApplicationDocumentUploadSessionsResult!
   "Creates merchant onboarding."
   createMerchantOnboarding(
     "The merchant onboarding."
@@ -2222,7 +3063,6 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     fee: Int
     "The fee mode on the transaction. SERVICE_FEE charges the fees to the payor. MERCHANT_FEE charges the fees to the merchant. Options are:"
     fee_mode: FeeMode
-    payment_parameters_name: String @deprecated(reason: "Payment parameters are no longer supported.")
     "Customer defined account code for the transaction."
     account_code: String
     "Customer defined reference for the transaction."
@@ -2282,7 +3122,7 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The email address to send the refund receipt to. If not provided an email will not be sent out."
     refund_email: String
   ): Boolean @deprecated(reason: "Use createReversal instead.") @docGroup(name: "Deprecated", sidebarTitle: "Create Refund") @docPriority(level: 2)
-  "This call will allow you to retry a payment for a recurring payment that is in a Failed state. This should be used when the state is INSTRUMENT_FAILURE and the issue with the payment method has been addressed. EX: Payment failed for insufficient funds on the card, but the customer has since made a payment on the balance to resolve the issue."
+  "Retries a failed recurring payment after its cause has been addressed. For INSTRUMENT_FAILURE, resolve the payment method issue. For MERCHANT_MAX_AMOUNT_EXCEEDED, correct the payment amount or merchant maximum before retrying."
   createRetryForFailedRecurringPayment(
     "The recurring_id of the recurring payment to be retried."
     recurring_id: String!
@@ -2318,12 +3158,14 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The instruction details to create."
     input: CreateSettlementInstructionInput!
   ): CreateSettlementInstructionResponse @docGroup(name: "Settlement", sidebarTitle: "Create Settlement Instruction")
-  "Creates a transaction. With a non-empty idempotency_key, retrying the same request returns the original transaction, including a declined result. Reusing the key with changed request details returns a conflict. Concurrent requests with the same key create one transaction. Without a key or with an empty key, repeated requests can create separate transactions. Unicode keys are supported."
+  "Creates transaction."
   createTransaction(
     "The Pay Theory unique identifier for the merchant the transaction is for."
     merchant_uid: String!
-    "Optional caller-provided key for identifying retries of this transaction request."
+    "Caller-provided key used to prevent duplicate transaction creation for the same merchant and operation."
     idempotency_key: String
+    "Caller-provided statement descriptor. Pay Theory prepends PT* after validation."
+    statement_descriptor: String
     "The amount of the transaction. If the FeeMode is SERVICE_FEE, this is the amount of the transaction before fees."
     amount: Int!
     "The Pay Theory unique identifier for the payment method the transaction will be charged to."
@@ -2512,6 +3354,22 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The batch prep details."
     input: PrepareSandboxSettlementBatchInput!
   ): SandboxSettlementBatchPrepResult! @docGroup(name: "Sandbox", sidebarTitle: "Prepare Sandbox Settlement Batch")
+  "Remove a current bank attachment without changing retained snapshots."
+  removeMerchantApplicationBankAccount(input: MerchantApplicationRemoveBankAccountInput!): MerchantApplicationBankAccountRemoveResult!
+  "Remove a current owner attachment without changing retained snapshots."
+  removeMerchantApplicationOwner(input: MerchantApplicationRemoveOwnerInput!): MerchantApplicationOwnerRemoveResult!
+  "Create a stable bank attachment or patch an existing one."
+  saveMerchantApplicationBankAccount(input: MerchantApplicationSaveBankAccountInput!): MerchantApplicationBankAccountSaveResult!
+  "Patch business contact data at its section revision."
+  saveMerchantApplicationBusinessContact(input: MerchantApplicationSaveBusinessContactInput!): MerchantApplicationBusinessContactSaveResult!
+  "Patch business details at their section revision."
+  saveMerchantApplicationBusinessDetails(input: MerchantApplicationSaveBusinessDetailsInput!): MerchantApplicationBusinessDetailsSaveResult!
+  "Create a stable owner attachment or patch an existing one."
+  saveMerchantApplicationOwner(input: MerchantApplicationSaveOwnerInput!): MerchantApplicationOwnerSaveResult!
+  "Patch processing data at its section revision."
+  saveMerchantApplicationProcessing(input: MerchantApplicationSaveProcessingInput!): MerchantApplicationProcessingSaveResult!
+  "Validate and durably accept saved data, relock, and queue eligible work."
+  submitMerchantApplication(input: MerchantApplicationSubmitInput!): MerchantApplicationSubmissionResult!
   "Updates device."
   updateDevice(
     "Pay Theory unique identifier for the merchant."
@@ -2594,7 +3452,13 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The user pool."
     user_pool: UserPool!
     "The permissions."
-    permissions: AWSJSON!
+    permissions: AWSJSON
+    "Phone number."
+    phone: AWSPhone
+    "First name."
+    first_name: String
+    "Last name."
+    last_name: String
   ): Boolean @docIgnore
   "To update a webhook, you can use a mutation like the following:"
   updateWebhook(
@@ -2605,6 +3469,8 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     "Whether the webhook should be active or not"
     is_active: Boolean
   ): Boolean! @docGroup(name: "Webhooks", sidebarTitle: "Update Webhook") @docPriority(level: 3)
+  "Run shared full validation at an application revision, without side effects."
+  validateMerchantApplication(input: MerchantApplicationValidateInput!): MerchantApplicationValidationResult!
 }
 
 "Offline transaction object."
@@ -2741,12 +3607,6 @@ enum OwnershipType {
   PUBLIC
 }
 
-"A payload validation is used to validate a payload."
-type PayloadValidation @aws_lambda @aws_iam @aws_cognito_user_pools {
-  "Whether the payload is valid."
-  is_valid: Boolean
-}
-
 "Payment link object."
 type PaymentLink @aws_lambda @aws_iam @aws_cognito_user_pools {
   "The payment methods that will be available to a payor when making a payment."
@@ -2865,12 +3725,16 @@ type PaymentMethodToken @aws_lambda @aws_iam @aws_cognito_user_pools {
   barcode_id: String
   "The brand of the card if payment_type is CARD."
   card_brand: String
+  "The first eight digits of the card number. Null for legacy or non-card payment methods."
+  card_bin: String
   "The type of card if payment_type is CARD."
   card_type: CardType
   "The city of the billing address."
   city: String
   "The country of the billing address."
   country: String
+  "The date and time the payment method token was created."
+  created_row_at: AWSDateTime
   "The CVV status."
   cvv_status: CvvStatus
   "The expiration date of the card if payment_type is CARD. Format: MMYY"
@@ -2892,16 +3756,29 @@ type PaymentMethodToken @aws_lambda @aws_iam @aws_cognito_user_pools {
   "The type of payment method. It can be one of the following: CARD, ACH"
   payment_type: PaymentType
   "The payor object. Refer to the Payor docs for more info."
-  payor(
-    "Query conditions for payor fields such as email. Supported filtering depends on the operation."
-    query_list: [QueryPair]
-  ): Payor
+  payor(query_list: [QueryPair]): Payor
   "The postal code of the billing address."
   postal_code: String
   "The region of the billing address."
   region: String
+  "The date and time the payment method token was last updated."
+  updated_row_at: AWSDateTime
+  "The safe failure details when tokenization failed. Null for successful or legacy payment methods."
+  tokenization_failure: PaymentMethodTokenizationFailure
   "The type of wallet that the payment method token is stored in."
   wallet_type: WalletType
+}
+
+"Safe details of a failed payment method tokenization attempt."
+type PaymentMethodTokenizationFailure @aws_lambda @aws_iam @aws_cognito_user_pools {
+  "The canonical failure code."
+  code: String
+  "The sanitized failure reason."
+  reason: String
+  "The failure stage, such as BIN_LOOKUP or K3."
+  source: String
+  "The time tokenization failed."
+  failed_at: AWSDateTime
 }
 
 "Paginated list of payment method token."
@@ -2932,6 +3809,8 @@ type Payor @aws_lambda @aws_iam @aws_cognito_user_pools {
   city: String
   "The country of the payor."
   country: String
+  "The date and time the payor was created."
+  created_row_at: AWSDateTime
   "The email address of the payor."
   email: String
   "The full name of the payor."
@@ -2948,6 +3827,8 @@ type Payor @aws_lambda @aws_iam @aws_cognito_user_pools {
   postal_code: String
   "The region of the payor."
   region: String
+  "The date and time the payor was last updated."
+  updated_row_at: AWSDateTime
 }
 
 "Payor data object."
@@ -3013,6 +3894,11 @@ input PrepareSandboxSettlementBatchInput {
 }
 
 type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
+  "This query will return one authorization."
+  authorization(
+    "The Pay Theory unique identifier assigned to the authorization."
+    authorization_id: String!
+  ): Authorization @aws_lambda @aws_iam @docGroup(name: "Authorization", sidebarTitle: "Get Authorization") @docPriority(level: 1)
   "This query will return a list of authorizations for a merchant."
   authorizations(
     "The query to filter the authorizations with based on Pay Theory defined data. Detailed information about the query object can be found here."
@@ -3038,6 +3924,8 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The unique barcode identifier."
     barcode_id: String!
   ): Barcode @docGroup(name: "Barcode", sidebarTitle: "Get Barcode") @docPriority(level: 1)
+  dashboardTimeSeries(merchant_uid: String!, start_date: AWSDate!, end_date: AWSDate!): DashboardTimeSeries
+  dashboardTransactionCounts(merchant_uid: String!, start_date: AWSDate!, end_date: AWSDate!): DashboardTransactionCounts
   "Returns devices."
   devices(
     "Query filter."
@@ -3051,6 +3939,11 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "ID of the offset item."
     offset_id: String
   ): Devices @docIgnore
+  "Returns one dispute."
+  dispute(
+    "The Pay Theory unique dispute identifier."
+    dispute_id: String!
+  ): Dispute @docGroup(name: "Disputes", sidebarTitle: "Get Dispute") @docPriority(level: 1)
   "Returns disputes."
   disputes(
     "The query to filter the disputes with based on Pay Theory defined data."
@@ -3078,6 +3971,15 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The settlement batch number to fetch funding transfers for."
     settlement_batch: Int!
   ): FundingTransfers @docGroup(name: "Settlement", sidebarTitle: "List Funding Transfers")
+  "Finds a payment creation record by idempotency key."
+  idempotencyLookup(
+    "The Pay Theory unique identifier for the merchant that owns the idempotency key."
+    merchant_uid: String!
+    "The payment creation operation the key was scoped to."
+    operation: IdempotencyOperation!
+    "The caller-provided idempotency key."
+    idempotency_key: String!
+  ): IdempotencyLookup @docGroup(name: "Idempotency", sidebarTitle: "Lookup Idempotency Key") @docPriority(level: 1)
   "Returns instruction."
   instruction(
     "The Pay Theory unique identifier assigned to the merchant."
@@ -3085,15 +3987,11 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The instruction date in YYYY-MM-DD format (UTC)."
     date: AWSDate!
   ): [Instruction] @docGroup(name: "Settlement", sidebarTitle: "List Instructions")
-  "Looks up a payment creation key for the supplied merchant and operation. An unused key returns null. A completed record returns its status, linked transaction or authorization ID, and lock and expiry timestamps. The same key can be used independently for createTransaction and createAuthorization."
-  idempotencyLookup(
-    "The Pay Theory unique identifier for the merchant that owns the idempotency key."
-    merchant_uid: String!
-    "The payment creation operation to look up."
-    operation: IdempotencyOperation!
-    "The caller-provided idempotency key."
-    idempotency_key: String!
-  ): IdempotencyLookup @docGroup(name: "Idempotency", sidebarTitle: "Lookup Idempotency Key") @docPriority(level: 1)
+  "Returns one invoice."
+  invoice(
+    "The Pay Theory unique identifier for the invoice."
+    invoice_id: String!
+  ): Invoice @docGroup(name: "Invoice", sidebarTitle: "Get Invoice") @docPriority(level: 1)
   "Returns invoices."
   invoices(
     "The query to filter the invoices with based on Pay Theory defined data."
@@ -3107,7 +4005,7 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The invoice_id of the offset item."
     offset_id: String
   ): Invoices @docGroup(name: "Invoice", sidebarTitle: "List Invoices") @docPriority(level: 1)
-  "Returns jwks."
+  "Returns this partner and environment's public webhook verification keys."
   jwks: JWKS @docIgnore
   "Returns merchant."
   merchant(
@@ -3116,6 +4014,22 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The name of the merchant to query."
     merchant_name: String
   ): Merchant @docGroup(name: "Merchant", sidebarTitle: "Get Merchant") @docPriority(level: 1)
+  "Read the current application; null for an authorized merchant without one."
+  merchantApplication(merchant_uid: ID!): MerchantApplication
+  "Read one scoped version; download is available only after domain and scan checks."
+  merchantApplicationDocumentVersion(merchant_uid: ID!, application_id: ID!, document_version_id: ID!): MerchantApplicationDocumentVersionResult
+  "List authorized onboarding document metadata without issuing download URLs."
+  merchantApplicationFiles(merchant_uid: ID!, application_id: ID!, filter: MerchantApplicationDocumentFilterInput): MerchantApplicationFiles!
+  "Look up a scoped original operation, without replaying its response."
+  merchantApplicationOperation(input: MerchantApplicationOperationLookupInput!): MerchantApplicationOperation
+  "Read one attached owner; null if absent within the authorized application."
+  merchantApplicationOwner(merchant_uid: ID!, application_id: ID!, owner_id: ID!): MerchantApplicationOwnerResult
+  "Read active owners; an authorized missing collection has an empty owners list."
+  merchantApplicationOwners(merchant_uid: ID!, application_id: ID!): MerchantApplicationOwners!
+  "Read current status for a canonical target; null when no status row exists."
+  merchantApplicationProcessorStatus(merchant_uid: ID!, application_id: ID!, processor: MerchantApplicationProcessor!): MerchantApplicationProcessorStatus
+  "Read the active staff-selected requirements; empty list when none exist."
+  merchantApplicationRemediations(merchant_uid: ID!, application_id: ID!): MerchantApplicationRemediations!
   "Returns merchant onboarding."
   merchantOnboarding(
     "Pay Theory unique identifier for the merchant."
@@ -3152,6 +4066,11 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The link_id of the offset item."
     offset_id: String
   ): PaymentLinks @docGroup(name: "Payment Links", sidebarTitle: "List Payment Links") @docPriority(level: 1)
+  "Returns one payment method token."
+  paymentMethodToken(
+    "The unique payment method id."
+    payment_method_id: String!
+  ): PaymentMethodToken @docGroup(name: "Payment Method Token", sidebarTitle: "Get Payment Method Token") @docPriority(level: 1)
   "Returns payment method tokens."
   paymentMethodTokens(
     "The query to filter the payment_method_tokens with based on Pay Theory defined data. Detailed information about the query object can be found here."
@@ -3173,6 +4092,11 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
         description: "When selected, filters payment method token rows by payor fields such as email."
       }
     ])
+  "Returns one payor."
+  payor(
+    "Pay Theory unique identifier for the payor."
+    payor_id: String!
+  ): Payor @docGroup(name: "Payor", sidebarTitle: "Get Payor") @docPriority(level: 1)
   "Returns payors."
   payors(
     "The query to filter the payors with based on Pay Theory defined data. Detailed information about the query object can be found here."
@@ -3186,6 +4110,11 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The payor_id of the offset item."
     offset_id: String
   ): Payors @docGroup(name: "Payor", sidebarTitle: "List Payors") @docPriority(level: 1)
+  "Returns one recurring payment."
+  recurringPayment(
+    "The recurring_id of the recurring payment."
+    recurring_id: String!
+  ): RecurringPayment @docGroup(name: "Recurring Payment", sidebarTitle: "Get Recurring Payment") @docPriority(level: 1)
   "Returns recurring payments."
   recurringPayments(
     "The query to filter the recurring payments with based on Pay Theory defined data. Detailed information about the query object can be found here."
@@ -3246,6 +4175,11 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "The id of the offset item."
     offset_id: String
   ): Splits @docGroup(name: "Split", sidebarTitle: "List Splits") @docPriority(level: 1)
+  "Returns one transaction."
+  transaction(
+    "The Pay Theory unique identifier for the transaction."
+    transaction_id: String!
+  ): Transaction @aws_lambda @aws_iam @docGroup(name: "Transaction", sidebarTitle: "Get Transaction") @docPriority(level: 1)
   "Returns transactions."
   transactions(
     "The query to filter the transactions with based on Pay Theory defined data. Detailed information about the query object can be found here."
@@ -3271,42 +4205,6 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
         description: "When selected, filters transaction rows by payor fields such as email."
       }
     ])
-  # --- Single-item lookup queries (DRAFT — pending Austin confirmation these are live on production) ---
-  "Returns a single transaction by its id."
-  transaction(
-    "The Pay Theory unique identifier of the transaction."
-    transaction_id: String!
-  ): Transaction @docGroup(name: "Transaction", sidebarTitle: "Get Transaction") @docPriority(level: 2)
-  "Returns a single authorization by its id."
-  authorization(
-    "The Pay Theory unique identifier of the authorization."
-    authorization_id: String!
-  ): Authorization @docGroup(name: "Authorization", sidebarTitle: "Get Authorization") @docPriority(level: 2)
-  "Returns a single payment method by its id. Use it to read a payment method back right after createPaymentMethod."
-  paymentMethodToken(
-    "The Pay Theory unique identifier of the payment method."
-    payment_method_id: String!
-  ): PaymentMethodToken @docGroup(name: "Payment Method Token", sidebarTitle: "Get Payment Method Token") @docPriority(level: 2)
-  "Returns a single payor by its id."
-  payor(
-    "The Pay Theory unique identifier of the payor."
-    payor_id: String!
-  ): Payor @docGroup(name: "Payor", sidebarTitle: "Get Payor") @docPriority(level: 2)
-  "Returns a single invoice by its id."
-  invoice(
-    "The Pay Theory unique identifier of the invoice."
-    invoice_id: String!
-  ): Invoice @docGroup(name: "Invoice", sidebarTitle: "Get Invoice") @docPriority(level: 2)
-  "Returns a single recurring payment by its id."
-  recurringPayment(
-    "The Pay Theory unique identifier of the recurring payment."
-    recurring_id: String!
-  ): RecurringPayment @docGroup(name: "Recurring Payment", sidebarTitle: "Get Recurring Payment") @docPriority(level: 2)
-  "Returns a single dispute by its id."
-  dispute(
-    "The Pay Theory unique identifier of the dispute."
-    dispute_id: String!
-  ): Dispute @docGroup(name: "Disputes", sidebarTitle: "Get Dispute") @docPriority(level: 2)
   "Returns users."
   users(
     "The user pool to query. One of the following: MERCHANT, SYSTEM, PARTNER."
@@ -3321,13 +4219,6 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     "Pay Theory unique identifier for the merchant."
     merchant_uid: String
   ): [UserV2] @docIgnore
-  "Validates payload."
-  validatePayload(
-    "The payload."
-    payload: AWSJSON!
-    "The signature."
-    signature: String!
-  ): PayloadValidation @docIgnore
   "This mutation validates whether a provided card or bank account number matches a specific payment method."
   validatePaymentMethodOwnership(
     "The unique payment method id that identifies the payment method to validate against."
@@ -3337,8 +4228,10 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
   ): Boolean! @docGroup(name: "Payment Method Token", sidebarTitle: "Validate Payment Method Ownership") @docPriority(level: 4)
   "Returns webhook events."
   webhookEvents(
-    "Unique identifier."
+    "Unique delivery-attempt ID. Returns the exact matching attempt."
     id: ID
+    "Stable public per-destination Webhook Event ID. Returns all matching attempts newest first."
+    event_id: ID
     "The endpoint."
     endpoint: String
     "The result."
@@ -3435,6 +4328,8 @@ type RecurringPayment @aws_lambda @aws_iam @aws_cognito_user_pools {
   status: RecurringStatus
   "The amount the payor will be charged for the recurring payment."
   total_amount_per_payment: Int
+  "The date and time the recurring payment was last updated."
+  updated_row_at: AWSDateTime
 }
 
 "Input for recurring payment."
@@ -3483,6 +4378,8 @@ type RecurringPayments @aws_lambda @aws_iam @aws_cognito_user_pools {
 enum RecurringStatus {
   "Recurring payment failed due to instrument failure."
   INSTRUMENT_FAILURE
+  "Recurring payment exceeds the merchant's maximum amount for its payment type."
+  MERCHANT_MAX_AMOUNT_EXCEEDED
   "Recurring payment successful."
   SUCCESS
   "Recurring payment failed due to system failure."
@@ -3543,7 +4440,7 @@ enum ReserveAccountType {
 type ReversalResponse @aws_lambda @aws_iam @aws_cognito_user_pools {
   "Whether void."
   is_void: Boolean!
-  "Full void: no new transaction ID handed back. Partial void: new transaction ID for the adjusted debit. Refund: transaction ID points to the reversal."
+  "Pay Theory unique identifier for the transaction."
   transaction_id: String
 }
 
@@ -3679,7 +4576,6 @@ type Settlements @aws_lambda @aws_iam @aws_cognito_user_pools {
   total_row_count: Int
 }
 
-"The type of settlement, NET or GROSS."
 enum SettlementType {
   NET
   GROSS
@@ -3893,11 +4789,7 @@ type Transaction @aws_lambda @aws_iam @aws_cognito_user_pools {
   "The Pay Theory unique identifier for the parent transaction if any."
   parent_id: String
   "The payment method used to make the transaction."
-  payment_method(
-    "Query conditions for payment method fields such as last_four. Supported filtering depends on the operation."
-    query_list: [QueryPair]
-  ): PaymentMethodToken
-  processor: String
+  payment_method(query_list: [QueryPair]): PaymentMethodToken
   "The recurring payment that the transaction belongs to if any."
   recurring: RecurringPayment
   "Customer defined reference for the transaction."
@@ -4188,6 +5080,8 @@ input UserInputV2 {
   first_name: String
   "Last name."
   last_name: String
+  "Phone number."
+  phone: AWSPhone
   "Pay Theory unique identifier for the merchant."
   merchant_uid: String
   "The user pool."
@@ -4214,6 +5108,16 @@ type UserV2 @aws_lambda @aws_iam @aws_cognito_user_pools {
   email: AWSEmail
   "Full name."
   full_name: String
+  "First name."
+  first_name: String
+  "Last name."
+  last_name: String
+  "Phone number."
+  phone: String
+  "The status of the user (e.g., active, inactive)."
+  user_status: String
+  "Role identifiers assigned to the user (e.g., partner_admin, partner_user)."
+  roles: [String]
   "Unique identifier for the user pool."
   user_pool_id: UserPool
   "Pay Theory unique identifier for the merchant."
@@ -4312,9 +5216,9 @@ enum WalletType {
   VISA_STAGED
 }
 
-"To delete a webhook, you can use the following mutation:"
+"A configured endpoint that receives webhook notifications."
 type Webhook @aws_lambda @aws_iam @aws_cognito_user_pools {
-  "The URL of the webhook you want to delete."
+  "The URL of the configured webhook endpoint."
   endpoint: String!
   "Whether the webhook is active and receiving notifications."
   is_active: Boolean!
@@ -4322,33 +5226,37 @@ type Webhook @aws_lambda @aws_iam @aws_cognito_user_pools {
   name: String!
 }
 
-"A webhook event object represents a webhook trigger, meaning it may have sent a notification to your endpoint if it was active at the time."
+"A webhook event object represents one delivery attempt to an endpoint."
 type WebhookEvent @aws_lambda @aws_iam @aws_cognito_user_pools {
   "The endpoint of the webhook associated with the event."
   endpoint: String!
-  "An error message present only if the event failed."
+  "An error message present only if this delivery attempt failed."
   error: String
   "The type of event that was sent."
   event: String!
-  "The time the response was received or the last attempt to contact the endpoint was made."
+  "The time this delivery attempt finished."
   finished_at: String!
-  "A unique ID for the event."
+  "The unique ID for this delivery attempt. Use it for an exact attempt lookup."
   id: ID!
-  "A JSON string of the request that was sent to the endpoint."
+  "The stable public Webhook Event ID for one destination delivery, shared by all retry attempts. Legacy attempts may not have this value."
+  event_id: ID
+  "A JSON string of the request sent during this delivery attempt."
   request: AWSJSON!
-  "A JSON string of the response received from the endpoint. Not present if no response was received."
+  "A JSON string of the response received for this attempt. Not present if no response was received."
   response: AWSJSON
-  "The final outcome of the event."
+  "The outcome of this delivery attempt."
   result: WebhookNotificationResult!
-  "The time the first request was made."
+  "The zero-based retry number for this delivery attempt."
+  retry_count: Int
+  "The time this delivery attempt started."
   started_at: String!
-  "The HTTP status code of the last response. Not present if no response was received."
+  "The HTTP status code returned for this attempt. Not present if no response was received."
   status_code: Int
 }
 
-"Webhook events object."
+"A paginated collection of webhook delivery attempts, newest first."
 type WebhookEvents @aws_lambda @aws_iam @aws_cognito_user_pools {
-  "List of Webhook Events."
+  "The webhook delivery attempts on this page."
   events: [WebhookEvent]!
   "The last evaluated key."
   last_evaluated_key: String

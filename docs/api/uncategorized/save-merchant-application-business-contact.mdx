@@ -1,0 +1,20 @@
+---
+id: save-merchant-application-business-contact
+title: saveMerchantApplicationBusinessContact
+sidebar_label: saveMerchantApplicationBusinessContact
+hide_title: true
+api: true
+---
+
+import { OperationView } from '@lewl/graphql-doc/components';
+import operationsByType from '../_data/operations.json';
+import typesByName from '../_data/types.json';
+
+export const examplesByOperation = {
+  "saveMerchantApplicationBusinessContact": (operationsByType["mutation"]["saveMerchantApplicationBusinessContact"]?.examples ?? []),
+};
+
+export const operation = operationsByType["mutation"]["saveMerchantApplicationBusinessContact"];
+
+<OperationView operation={ operation } typesByName={typesByName} headingLevel={ 1 } defaultExpandedLevels={ 0 } maxDepth={ 5 } typeLinkBase="../types" llmDocsBasePath="/llm-docs" siteBasePath="/docs/api">
+</OperationView>

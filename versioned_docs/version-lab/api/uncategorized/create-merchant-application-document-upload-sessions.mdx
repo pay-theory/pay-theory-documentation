@@ -1,0 +1,20 @@
+---
+id: create-merchant-application-document-upload-sessions
+title: createMerchantApplicationDocumentUploadSessions
+sidebar_label: createMerchantApplicationDocumentUploadSessions
+hide_title: true
+api: true
+---
+
+import { OperationView } from '@lewl/graphql-doc/components';
+import operationsByType from '../_data/operations.json';
+import typesByName from '../_data/types.json';
+
+export const examplesByOperation = {
+  "createMerchantApplicationDocumentUploadSessions": (operationsByType["mutation"]["createMerchantApplicationDocumentUploadSessions"]?.examples ?? []),
+};
+
+export const operation = operationsByType["mutation"]["createMerchantApplicationDocumentUploadSessions"];
+
+<OperationView operation={ operation } typesByName={typesByName} headingLevel={ 1 } defaultExpandedLevels={ 0 } maxDepth={ 5 } typeLinkBase="../types" llmDocsBasePath="/llm-docs/lab" siteBasePath="/api">
+</OperationView>
