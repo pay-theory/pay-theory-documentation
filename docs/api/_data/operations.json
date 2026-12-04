@@ -3663,7 +3663,7 @@
         "String"
       ],
       "isDeprecated": true,
-      "deprecationReason": "Part of a legacy integration and not recommended for new use.",
+      "deprecationReason": "This is for an authentication system no longer live.",
       "examples": [],
       "returnTypeString": "[User]"
     },
@@ -9727,7 +9727,7 @@
         "UserInput"
       ],
       "isDeprecated": true,
-      "deprecationReason": "Part of a legacy integration and not recommended for new use.",
+      "deprecationReason": "This is for an authentication system no longer live.",
       "examples": [],
       "returnTypeString": "User"
     },
@@ -9783,7 +9783,7 @@
         "UserPool"
       ],
       "isDeprecated": true,
-      "deprecationReason": "Part of a legacy integration and not recommended for new use.",
+      "deprecationReason": "This is for an authentication system no longer live.",
       "examples": [],
       "returnTypeString": "Boolean"
     },
