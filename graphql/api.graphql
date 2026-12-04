@@ -3205,7 +3205,7 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
   createUser(
     "Input payload."
     input: UserInput!
-  ): User @docGroup(name: "Users", sidebarTitle: "Create User") @docPriority(level: 2)
+  ): User @deprecated(reason: "Part of a legacy integration and not recommended for new use.") @docGroup(name: "Users", sidebarTitle: "Create User") @docPriority(level: 2)
   "Creates user password reset."
   createUserPasswordReset(
     "The username."
@@ -3334,7 +3334,7 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     username: String!
     "The user pool to delete the user from. One of the following: MERCHANT, SYSTEM, PARTNER."
     user_pool: UserPool!
-  ): Boolean @docGroup(name: "Users", sidebarTitle: "Delete User") @docPriority(level: 3)
+  ): Boolean @deprecated(reason: "Part of a legacy integration and not recommended for new use.") @docGroup(name: "Users", sidebarTitle: "Delete User") @docPriority(level: 3)
   "Deletes user v2."
   deleteUserV2(
     "Unique identifier for the user."
@@ -4211,7 +4211,7 @@ type Query @aws_lambda @aws_iam @aws_cognito_user_pools {
     user_pool: UserPool!
     "The merchant uid to query users for. Only used when querying users in the Merchant and System Portal."
     merchant_uid: String
-  ): [User] @docGroup(name: "Users", sidebarTitle: "List Users") @docPriority(level: 1)
+  ): [User] @deprecated(reason: "Part of a legacy integration and not recommended for new use.") @docGroup(name: "Users", sidebarTitle: "List Users") @docPriority(level: 1)
   "Returns users v2."
   usersV2(
     "The user pool."

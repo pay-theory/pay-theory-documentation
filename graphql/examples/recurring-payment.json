@@ -352,7 +352,7 @@
     "examples": [
       {
         "name": "Cancel a recurring schedule",
-        "description": "Cancels a schedule. Get it with recurringPayments afterward to confirm is_active is false.",
+        "description": "Cancels a recurring payment.",
         "query": "mutation CancelRecurringPayment($recurring_id: String!) {\n  cancelRecurringPayment(recurring_id: $recurring_id)\n}",
         "variables": {
           "recurring_id": "ptl_rec_64ImZH6LpufCQddDXX2OYH"

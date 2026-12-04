@@ -65,7 +65,7 @@
     "examples": [
       {
         "name": "Get a paid invoice",
-        "description": "Gets the invoice after createOfflineTransaction. status is PAID and total_paid_amount equals invoice_amount.",
+        "description": "A paid invoice has status PAID and total_paid_amount equal to invoice_amount.",
         "query": "query Invoices($query: SqlQuery, $limit: Int) {\n  invoices(query: $query, limit: $limit) {\n    items {\n      invoice_id\n      merchant_uid\n      invoice_name\n      invoice_description\n      invoice_amount\n      total_paid_amount\n      currency\n      status\n      fee_mode\n      due_by\n      invoice_date\n      merchant_invoice_number\n      account_code\n      reference\n      created_date\n      settings {\n        is_secure\n        security_pin\n        require_payor_address\n        accepted_payment_methods { ach card cash }\n      }\n      payor {\n        payor_id\n        full_name\n        email\n        merchant_uid\n      }\n      metadata\n      offline_transactions { instance_id amount type note transaction_date }\n    }\n    total_row_count\n  }\n}",
         "variables": {
           "query": {

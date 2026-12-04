@@ -34,7 +34,7 @@
             }
           }
         },
-        "description": "Reads one payment method directly by its id. This is the query to read a payment method back right after createPaymentMethod."
+        "description": "Reads one payment method directly by its id, returning its brand, last four digits, expiration, and active status."
       },
       {
         "name": "An ID that names no payment method",
@@ -62,7 +62,7 @@
             ]
           }
         },
-        "description": "An id that matches no payment method returns null with a CLIENT_ERROR. The paymentMethodTokens list, by contrast, returns an empty items array for the same id."
+        "description": "An id that matches no payment method returns null with a CLIENT_ERROR."
       }
     ]
   },
@@ -183,77 +183,6 @@
           }
         },
         "description": "Lists active saved payment methods for the merchant."
-      },
-      {
-        "name": "Find one payment method by its ID",
-        "query": "query PaymentMethodTokens($query: SqlQuery, $limit: Int) {\n    paymentMethodTokens(query: $query, limit: $limit) {\n      items {\n        payment_method_id\n        merchant_uid\n        payment_type\n        last_four\n        card_brand\n        card_type\n        exp_date\n        full_name\n        is_active\n        wallet_type\n      }\n      total_row_count\n    }\n  }",
-        "variables": {
-          "query": {
-            "query_list": [
-              {
-                "key": "payment_method_id",
-                "value": "ptl_pmt_101B3AMI3k5gQFhcPqa3So",
-                "operator": "EQUAL"
-              }
-            ]
-          },
-          "limit": 2
-        },
-        "response": {
-          "type": "success",
-          "httpStatus": 200,
-          "body": {
-            "data": {
-              "paymentMethodTokens": {
-                "items": [
-                  {
-                    "payment_method_id": "ptl_pmt_101B3AMI3k5gQFhcPqa3So",
-                    "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
-                    "payment_type": "CARD",
-                    "last_four": "5454",
-                    "card_brand": "MASTERCARD",
-                    "card_type": "BUSINESS_CREDIT",
-                    "exp_date": "1230",
-                    "full_name": "Pat Theodore",
-                    "is_active": true,
-                    "wallet_type": null
-                  }
-                ],
-                "total_row_count": 1
-              }
-            }
-          }
-        },
-        "description": "Filtering the list by a single payment_method_id reads that payment method on the first read, even right after createPaymentMethod."
-      },
-      {
-        "name": "An ID that names no payment method",
-        "query": "query PaymentMethodTokens($query: SqlQuery, $limit: Int) {\n    paymentMethodTokens(query: $query, limit: $limit) {\n      items {\n        payment_method_id\n        merchant_uid\n        payment_type\n        last_four\n        card_brand\n        card_type\n        exp_date\n        full_name\n        is_active\n        wallet_type\n      }\n      total_row_count\n    }\n  }",
-        "variables": {
-          "query": {
-            "query_list": [
-              {
-                "key": "payment_method_id",
-                "value": "ptl_pmt_90kLzXYQhHUJRMozS7EHQM",
-                "operator": "EQUAL"
-              }
-            ]
-          },
-          "limit": 2
-        },
-        "response": {
-          "type": "success",
-          "httpStatus": 200,
-          "body": {
-            "data": {
-              "paymentMethodTokens": {
-                "items": [],
-                "total_row_count": 0
-              }
-            }
-          }
-        },
-        "description": "An id that matches nothing returns an empty items array and total_row_count 0 \u2014 no error, unlike the single-item paymentMethodToken query."
       },
       {
         "name": "Invalid column",
