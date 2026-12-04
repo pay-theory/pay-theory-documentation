@@ -1,5 +1,63 @@
 [
   {
+    "operation": "payor",
+    "operationType": "query",
+    "examples": [
+      {
+        "name": "Read one payor by its ID",
+        "query": "query Payor($payor_id: String!) {\n  payor(payor_id: $payor_id) {\n    payor_id\n    merchant_uid\n    full_name\n    email\n    created_row_at\n    updated_row_at\n  }\n}",
+        "variables": {
+          "payor_id": "ptl_pay_fVIll8ETlfzNyeSHETQsz"
+        },
+        "response": {
+          "type": "success",
+          "httpStatus": 200,
+          "body": {
+            "data": {
+              "payor": {
+                "payor_id": "ptl_pay_fVIll8ETlfzNyeSHETQsz",
+                "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
+                "full_name": "Pat Theodore",
+                "email": "pat@example.com",
+                "created_row_at": "2026-11-04T16:51:51.773Z",
+                "updated_row_at": "2026-11-04T16:52:32.779Z"
+              }
+            }
+          }
+        },
+        "description": "Reads one payor directly by its id. created_row_at is populated here."
+      },
+      {
+        "name": "An ID that names no payor",
+        "query": "query Payor($payor_id: String!) {\n  payor(payor_id: $payor_id) {\n    payor_id\n    merchant_uid\n    full_name\n    email\n    created_row_at\n    updated_row_at\n  }\n}",
+        "variables": {
+          "payor_id": "ptl_pay_lkll9SYlfzNyeSHETQsz"
+        },
+        "response": {
+          "type": "error",
+          "httpStatus": 200,
+          "body": {
+            "data": {
+              "payor": null
+            },
+            "errors": [
+              {
+                "path": [
+                  "payor"
+                ],
+                "data": null,
+                "errorType": "CLIENT_ERROR",
+                "errorInfo": null,
+                "message": "payor not found"
+              }
+            ]
+          }
+        },
+        "description": "An id that matches no payor returns null with a CLIENT_ERROR, not an empty result."
+      }
+    ]
+  },
+  {
     "operation": "payors",
     "operationType": "query",
     "examples": [

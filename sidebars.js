@@ -597,6 +597,11 @@ const __gqlDocsItems = [
     items: [
       {
         type: 'doc',
+        id: 'api/authorization/authorization',
+        label: 'Get Authorization',
+      },
+      {
+        type: 'doc',
         id: 'api/authorization/authorizations',
         label: 'List Authorizations',
       },
@@ -648,6 +653,11 @@ const __gqlDocsItems = [
     items: [
       {
         type: 'doc',
+        id: 'api/disputes/dispute',
+        label: 'Get Dispute',
+      },
+      {
+        type: 'doc',
         id: 'api/disputes/disputes',
         label: 'List Disputes',
       },
@@ -672,6 +682,11 @@ const __gqlDocsItems = [
     type: 'category',
     label: 'Invoice',
     items: [
+      {
+        type: 'doc',
+        id: 'api/invoice/invoice',
+        label: 'Get Invoice',
+      },
       {
         type: 'doc',
         id: 'api/invoice/invoices',
@@ -786,6 +801,11 @@ const __gqlDocsItems = [
     items: [
       {
         type: 'doc',
+        id: 'api/payment-method-token/payment-method-token',
+        label: 'Get Payment Method Token',
+      },
+      {
+        type: 'doc',
         id: 'api/payment-method-token/payment-method-tokens',
         label: 'List Payment Method Tokens',
       },
@@ -814,6 +834,11 @@ const __gqlDocsItems = [
     items: [
       {
         type: 'doc',
+        id: 'api/payor/payor',
+        label: 'Get Payor',
+      },
+      {
+        type: 'doc',
         id: 'api/payor/payors',
         label: 'List Payors',
       },
@@ -835,6 +860,11 @@ const __gqlDocsItems = [
     type: 'category',
     label: 'Recurring Payment',
     items: [
+      {
+        type: 'doc',
+        id: 'api/recurring-payment/recurring-payment',
+        label: 'Get Recurring Payment',
+      },
       {
         type: 'doc',
         id: 'api/recurring-payment/recurring-payments',
@@ -924,6 +954,11 @@ const __gqlDocsItems = [
     type: 'category',
     label: 'Transaction',
     items: [
+      {
+        type: 'doc',
+        id: 'api/transaction/transaction',
+        label: 'Get Transaction',
+      },
       {
         type: 'doc',
         id: 'api/transaction/transactions',
@@ -1086,6 +1121,124 @@ const __gqlDocsItems = [
     collapsed: true,
   },
   {
+    type: 'category',
+    label: 'Uncategorized',
+    items: [
+      {
+        type: 'doc',
+        id: 'api/uncategorized/dashboard-time-series',
+        label: 'dashboardTimeSeries',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/dashboard-transaction-counts',
+        label: 'dashboardTransactionCounts',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application',
+        label: 'merchantApplication',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application-document-version',
+        label: 'merchantApplicationDocumentVersion',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application-files',
+        label: 'merchantApplicationFiles',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application-operation',
+        label: 'merchantApplicationOperation',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application-owner',
+        label: 'merchantApplicationOwner',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application-owners',
+        label: 'merchantApplicationOwners',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application-processor-status',
+        label: 'merchantApplicationProcessorStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/merchant-application-remediations',
+        label: 'merchantApplicationRemediations',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/complete-merchant-application-document-upload',
+        label: 'completeMerchantApplicationDocumentUpload',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/create-merchant-application',
+        label: 'createMerchantApplication',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/create-merchant-application-document-upload-sessions',
+        label: 'createMerchantApplicationDocumentUploadSessions',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/remove-merchant-application-bank-account',
+        label: 'removeMerchantApplicationBankAccount',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/remove-merchant-application-owner',
+        label: 'removeMerchantApplicationOwner',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/save-merchant-application-bank-account',
+        label: 'saveMerchantApplicationBankAccount',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/save-merchant-application-business-contact',
+        label: 'saveMerchantApplicationBusinessContact',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/save-merchant-application-business-details',
+        label: 'saveMerchantApplicationBusinessDetails',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/save-merchant-application-owner',
+        label: 'saveMerchantApplicationOwner',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/save-merchant-application-processing',
+        label: 'saveMerchantApplicationProcessing',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/submit-merchant-application',
+        label: 'submitMerchantApplication',
+      },
+      {
+        type: 'doc',
+        id: 'api/uncategorized/validate-merchant-application',
+        label: 'validateMerchantApplication',
+      },
+    ],
+    collapsible: true,
+    collapsed: true,
+  },
+  {
     type: 'html',
     value: '<hr class="gql-sidebar-divider" />',
     defaultStyle: true,
@@ -1218,6 +1371,101 @@ const __gqlDocsItems = [
         type: 'doc',
         id: 'api/types/enums/invoice-status',
         label: 'InvoiceStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-bank-account-type',
+        label: 'MerchantApplicationBankAccountType',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-bank-account-use',
+        label: 'MerchantApplicationBankAccountUse',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-business-type',
+        label: 'MerchantApplicationBusinessType',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-delivery-status',
+        label: 'MerchantApplicationDeliveryStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-document-status',
+        label: 'MerchantApplicationDocumentStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-error-code',
+        label: 'MerchantApplicationErrorCode',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-issue-code',
+        label: 'MerchantApplicationIssueCode',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-operation-name',
+        label: 'MerchantApplicationOperationName',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-operation-resource-type',
+        label: 'MerchantApplicationOperationResourceType',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-operation-status',
+        label: 'MerchantApplicationOperationStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-owner-position',
+        label: 'MerchantApplicationOwnerPosition',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-ownership-type',
+        label: 'MerchantApplicationOwnershipType',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-processor',
+        label: 'MerchantApplicationProcessor',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-processor-review-status',
+        label: 'MerchantApplicationProcessorReviewStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-refund-policy',
+        label: 'MerchantApplicationRefundPolicy',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-remediation-kind',
+        label: 'MerchantApplicationRemediationKind',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-section',
+        label: 'MerchantApplicationSection',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-status',
+        label: 'MerchantApplicationStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/enums/merchant-application-subject-type',
+        label: 'MerchantApplicationSubjectType',
       },
       {
         type: 'doc',
@@ -1529,6 +1777,136 @@ const __gqlDocsItems = [
       },
       {
         type: 'doc',
+        id: 'api/types/inputs/merchant-application-address-input',
+        label: 'MerchantApplicationAddressInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-attestations-input',
+        label: 'MerchantApplicationAttestationsInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-bank-account-input',
+        label: 'MerchantApplicationBankAccountInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-business-contact-input',
+        label: 'MerchantApplicationBusinessContactInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-business-details-input',
+        label: 'MerchantApplicationBusinessDetailsInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-card-channel-distribution-input',
+        label: 'MerchantApplicationCardChannelDistributionInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-complete-document-upload-input',
+        label: 'MerchantApplicationCompleteDocumentUploadInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-create-document-upload-sessions-input',
+        label: 'MerchantApplicationCreateDocumentUploadSessionsInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-create-input',
+        label: 'MerchantApplicationCreateInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-customer-type-distribution-input',
+        label: 'MerchantApplicationCustomerTypeDistributionInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-delivery-timing-distribution-input',
+        label: 'MerchantApplicationDeliveryTimingDistributionInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-document-filter-input',
+        label: 'MerchantApplicationDocumentFilterInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-document-upload-input',
+        label: 'MerchantApplicationDocumentUploadInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-operation-lookup-input',
+        label: 'MerchantApplicationOperationLookupInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-owner-input',
+        label: 'MerchantApplicationOwnerInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-processing-input',
+        label: 'MerchantApplicationProcessingInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-remove-bank-account-input',
+        label: 'MerchantApplicationRemoveBankAccountInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-remove-owner-input',
+        label: 'MerchantApplicationRemoveOwnerInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-save-bank-account-input',
+        label: 'MerchantApplicationSaveBankAccountInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-save-business-contact-input',
+        label: 'MerchantApplicationSaveBusinessContactInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-save-business-details-input',
+        label: 'MerchantApplicationSaveBusinessDetailsInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-save-owner-input',
+        label: 'MerchantApplicationSaveOwnerInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-save-processing-input',
+        label: 'MerchantApplicationSaveProcessingInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-submit-input',
+        label: 'MerchantApplicationSubmitInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-update-request-reference-input',
+        label: 'MerchantApplicationUpdateRequestReferenceInput',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/inputs/merchant-application-validate-input',
+        label: 'MerchantApplicationValidateInput',
+      },
+      {
+        type: 'doc',
         id: 'api/types/inputs/merchant-onboarding-input',
         label: 'MerchantOnboardingInput',
       },
@@ -1802,6 +2180,21 @@ const __gqlDocsItems = [
       },
       {
         type: 'doc',
+        id: 'api/types/types/dashboard-time-series',
+        label: 'DashboardTimeSeries',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/dashboard-time-series-data-point',
+        label: 'DashboardTimeSeriesDataPoint',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/dashboard-transaction-counts',
+        label: 'DashboardTransactionCounts',
+      },
+      {
+        type: 'doc',
         id: 'api/types/types/device',
         label: 'Device',
       },
@@ -1912,6 +2305,216 @@ const __gqlDocsItems = [
       },
       {
         type: 'doc',
+        id: 'api/types/types/merchant-application',
+        label: 'MerchantApplication',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-address',
+        label: 'MerchantApplicationAddress',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-bank-account',
+        label: 'MerchantApplicationBankAccount',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-bank-account-remove-result',
+        label: 'MerchantApplicationBankAccountRemoveResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-bank-account-save-result',
+        label: 'MerchantApplicationBankAccountSaveResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-business-contact',
+        label: 'MerchantApplicationBusinessContact',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-business-contact-save-result',
+        label: 'MerchantApplicationBusinessContactSaveResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-business-details',
+        label: 'MerchantApplicationBusinessDetails',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-business-details-save-result',
+        label: 'MerchantApplicationBusinessDetailsSaveResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-card-channel-distribution',
+        label: 'MerchantApplicationCardChannelDistribution',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-create-result',
+        label: 'MerchantApplicationCreateResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-customer-type-distribution',
+        label: 'MerchantApplicationCustomerTypeDistribution',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-delivery-timing-distribution',
+        label: 'MerchantApplicationDeliveryTimingDistribution',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-document-download',
+        label: 'MerchantApplicationDocumentDownload',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-document-header',
+        label: 'MerchantApplicationDocumentHeader',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-document-upload-completion-result',
+        label: 'MerchantApplicationDocumentUploadCompletionResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-document-upload-session',
+        label: 'MerchantApplicationDocumentUploadSession',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-document-upload-sessions-result',
+        label: 'MerchantApplicationDocumentUploadSessionsResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-document-version',
+        label: 'MerchantApplicationDocumentVersion',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-document-version-result',
+        label: 'MerchantApplicationDocumentVersionResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-error',
+        label: 'MerchantApplicationError',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-file-reference',
+        label: 'MerchantApplicationFileReference',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-files',
+        label: 'MerchantApplicationFiles',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-identity',
+        label: 'MerchantApplicationIdentity',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-issue',
+        label: 'MerchantApplicationIssue',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-issue-location',
+        label: 'MerchantApplicationIssueLocation',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-operation',
+        label: 'MerchantApplicationOperation',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-operation-resource',
+        label: 'MerchantApplicationOperationResource',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-operation-summary',
+        label: 'MerchantApplicationOperationSummary',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-owner',
+        label: 'MerchantApplicationOwner',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-owner-remove-result',
+        label: 'MerchantApplicationOwnerRemoveResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-owner-result',
+        label: 'MerchantApplicationOwnerResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-owners',
+        label: 'MerchantApplicationOwners',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-owner-save-result',
+        label: 'MerchantApplicationOwnerSaveResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-processing',
+        label: 'MerchantApplicationProcessing',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-processing-save-result',
+        label: 'MerchantApplicationProcessingSaveResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-processor-status',
+        label: 'MerchantApplicationProcessorStatus',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-remediation',
+        label: 'MerchantApplicationRemediation',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-remediations',
+        label: 'MerchantApplicationRemediations',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-submission-result',
+        label: 'MerchantApplicationSubmissionResult',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-update-request-reference',
+        label: 'MerchantApplicationUpdateRequestReference',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/merchant-application-validation-result',
+        label: 'MerchantApplicationValidationResult',
+      },
+      {
+        type: 'doc',
         id: 'api/types/types/merchant-onboarding',
         label: 'MerchantOnboarding',
       },
@@ -1942,11 +2545,6 @@ const __gqlDocsItems = [
       },
       {
         type: 'doc',
-        id: 'api/types/types/payload-validation',
-        label: 'PayloadValidation',
-      },
-      {
-        type: 'doc',
         id: 'api/types/types/payment-link',
         label: 'PaymentLink',
       },
@@ -1959,6 +2557,11 @@ const __gqlDocsItems = [
         type: 'doc',
         id: 'api/types/types/payment-method-token',
         label: 'PaymentMethodToken',
+      },
+      {
+        type: 'doc',
+        id: 'api/types/types/payment-method-tokenization-failure',
+        label: 'PaymentMethodTokenizationFailure',
       },
       {
         type: 'doc',
@@ -2106,12 +2709,7 @@ const __gqlDocsItems = [
   },
 ];
 const __gqlDocsTargetKey = 'apiSidebar';
-/**
- * @param {any} items
- * @param {any} insert
- * @param {any} [opts]
- * @returns {any}
- */
+/** @type {(items: any, insert: any, opts?: {mode?: string, reference?: string}) => any} */
 const __gqlDocsMerge = (items, insert, opts) => {
   const list = Array.isArray(items) ? items.slice() : [];
   const mode = opts?.mode ?? 'replace';

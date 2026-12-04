@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a Pay Theory documentation website built with Docusaurus 3. The site contains comprehensive documentation for Pay Theory's APIs and SDKs across multiple platforms (JavaScript, Apple iOS, Android).
 
+> **Do not hand-edit `graphql/api.graphql`.** It is an export of the `backoffice-api` public schema (`templates/api.graphql`). Change the schema or field notes upstream in `backoffice-api` and re-export. The only docs-only addition that must be preserved on re-export is the `@docNestedArgs` tooling.
+
 ## Common Commands
 
 ### Development
