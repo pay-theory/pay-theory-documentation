@@ -132,7 +132,6 @@ const result = await paytheory.tokenizePaymentMethod(TOKENIZE_PAYMENT_METHOD_PAR
 | payorId | String | ID of an existing payor. |
 | billingInfo | [Billing info](#billing-info-object) | Billing name and address. Required for cards if you don't mount the `zip` hosted field. |
 | metadata | Object | Key-value data stored with the payment method token. |
-| skipValidation | Boolean | Defaults to `false`. With `true`, Pay Theory saves the payment method without validating it first. |
 | expandedResponse | Boolean | Defaults to `false`. With `true`, a `TOKENIZED` response returns the full [payment method](#expanded-responses), and a processor rejection returns `FAILED` with the reason. |
 
 `tokenizePaymentMethod` returns a Promise that resolves to an object with a `type`:

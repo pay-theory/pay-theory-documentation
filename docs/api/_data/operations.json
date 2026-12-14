@@ -5749,18 +5749,6 @@
           },
           "typeString": "String!",
           "directives": {}
-        },
-        {
-          "name": "skip_validation",
-          "description": "A boolean flag indicating whether to skip the validation of the payment method. Defaults to false if not passed in.",
-          "isRequired": false,
-          "type": {
-            "kind": "TYPE_REF",
-            "name": "Boolean",
-            "link": "#boolean"
-          },
-          "typeString": "Boolean",
-          "directives": {}
         }
       ],
       "nestedArguments": [],
@@ -5782,8 +5770,7 @@
       "referencedTypes": [
         "PaymentMethodToken",
         "PaymentMethodInput",
-        "String",
-        "Boolean"
+        "String"
       ],
       "isDeprecated": false,
       "examples": [

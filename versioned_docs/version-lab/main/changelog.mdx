@@ -7,6 +7,14 @@ title: "Changelog"
 # Changelog
 Additions and updates to Pay Theory's API and SDKs
 
+## December 14, 2026
+#### Removed from API
+* `skip_validation` removed from the `createPaymentMethod` mutation. The parameter was retired backend-wide; payment methods are always validated.
+
+#### Removed from JS SDK
+* `skipValidation` removed from the `tokenizePaymentMethod` function. The parameter was retired backend-wide; payment methods are always validated.
+
+
 ## October 22, 2026
 #### Added to JS SDK
 * `transact` accepts `idempotencyKey`. A retry with the same key returns the first response instead of charging twice. See [Idempotency](online_payments/idempotency).

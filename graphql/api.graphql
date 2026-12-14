@@ -2249,8 +2249,6 @@ type Mutation @aws_lambda @aws_iam @aws_cognito_user_pools {
     payment_method: PaymentMethodInput!
     "The Pay Theory unique identifier assigned to the merchant that the payment_method_token belongs to."
     merchant_uid: String!
-    "A boolean flag indicating whether to skip the validation of the payment method. Defaults to false if not passed in."
-    skip_validation: Boolean
   ): PaymentMethodToken @docGroup(name: "Payment Method Token", sidebarTitle: "Create Payment Method") @docPriority(level: 2)
   "Creates payor."
   createPayor(

@@ -2106,12 +2106,7 @@ const __gqlDocsItems = [
   },
 ];
 const __gqlDocsTargetKey = 'apiSidebar';
-/**
- * @param {any} items
- * @param {any} insert
- * @param {any} [opts]
- * @returns {any}
- */
+/** @type {(items: any, insert: any, opts?: {mode?: string, reference?: string}) => any} */
 const __gqlDocsMerge = (items, insert, opts) => {
   const list = Array.isArray(items) ? items.slice() : [];
   const mode = opts?.mode ?? 'replace';
