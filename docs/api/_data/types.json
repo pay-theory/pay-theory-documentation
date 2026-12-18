@@ -35920,10 +35920,11 @@
           "name": "String",
           "link": "#string"
         },
-        "typeString": "String!",
-        "isRequired": true,
+        "typeString": "String",
+        "isRequired": false,
         "isList": false,
-        "isDeprecated": false
+        "isDeprecated": true,
+        "deprecationReason": "No longer used. Invoices are created in USD."
       },
       {
         "name": "due_by",

@@ -1646,7 +1646,7 @@ input InvoiceInput {
   "A custom value that will be passed on to the transaction when a payment is made through Pay Theory's hosted checkout."
   account_code: String
   "The currency of the payment that will be used to pay the invoice."
-  currency: String!
+  currency: String @deprecated(reason: "No longer used. Invoices are created in USD.")
   "The date that the payor is expected to pay the invoice by."
   due_by: AWSDate
   "The fee mode that will be used on that transaction when a payment is made through Pay Theory's hosted checkout. It can be one of the following: MERCHANT_FEE, SERVICE_FEE."
