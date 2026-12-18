@@ -51,6 +51,7 @@ Sent when a payment, refund or reversal is created (`CREATED`), and when its sta
 | `reference` | String | Your reference for the payment. |
 | `account_code` | String | Your account code for the payment. |
 | `metadata` | String | JSON string of the metadata you sent with the payment. |
+| `processor` | String | Name of the processor that handled the payment, such as `finix_v2`. |
 | `failure_reasons` | Array | Why the payment failed, for failed payments. |
 | `payment_method` | Object | The payment method token used, with its `payor`. |
 | `merchant` | Object | The merchant that took the payment. |
@@ -131,6 +132,7 @@ Sent when a payment, refund or reversal is created (`CREATED`), and when its sta
       "region": "OH",
       "wallet_type": null
     },
+    "processor": "finix_v2",
     "recurring": null,
     "reference": "order-1042",
     "refund_reason": null,
@@ -192,7 +194,7 @@ Sent when a payment, refund or reversal is created (`CREATED`), and when its sta
       "bank_code": null,
       "barcode_id": null,
       "card_brand": "VISA",
-      "card_type": "DEBIT_CARD",
+      "card_type": "CREDIT_CARD",
       "city": "Cincinnati",
       "country": "USA",
       "cvv_status": "MATCH",
@@ -223,6 +225,7 @@ Sent when a payment, refund or reversal is created (`CREATED`), and when its sta
       "region": "OH",
       "wallet_type": null
     },
+    "processor": "finix_v2",
     "recurring": null,
     "reference": null,
     "refund_reason": {
@@ -263,6 +266,7 @@ Sent when you create an authorization (`CREATED`), and when it changes, such as 
 | `sale_id` | String | Groups the authorization with its transaction. |
 | `expiration_date` | String | When the authorization expires if not captured. |
 | `failure_reasons` | Array | Why the authorization was declined. |
+| `processor` | String | Name of the processor that handled the authorization, such as `finix_v2`. |
 | `payment_method` | Object | The payment method token used, with its `payor`. |
 
 ```json title="AUTHORIZATION.CREATED"
@@ -324,6 +328,7 @@ Sent when you create an authorization (`CREATED`), and when it changes, such as 
       "region": "OH",
       "wallet_type": null
     },
+    "processor": "finix_v2",
     "reference": null,
     "sale_id": "pt_sale_2Yx7Mr4Jd9Qc1Lt6Wk3Bn8",
     "status": "SUCCEEDED",
@@ -363,7 +368,7 @@ Sent when you create an authorization (`CREATED`), and when it changes, such as 
       "bank_account_type": null,
       "bank_code": null,
       "card_brand": "VISA",
-      "card_type": "DEBIT_CARD",
+      "card_type": "CREDIT_CARD",
       "city": "Cincinnati",
       "country": "USA",
       "cvv_status": "MATCH",
@@ -394,6 +399,7 @@ Sent when you create an authorization (`CREATED`), and when it changes, such as 
       "region": "OH",
       "wallet_type": null
     },
+    "processor": "finix_v2",
     "reference": null,
     "sale_id": "pt_sale_2Yx7Mr4Jd9Qc1Lt6Wk3Bn8",
     "status": "SUCCEEDED",
@@ -453,7 +459,7 @@ Sent when part of a transaction is split to another merchant (`CREATED`). See [S
       "bank_code": null,
       "barcode_id": null,
       "card_brand": "VISA",
-      "card_type": "DEBIT_CARD",
+      "card_type": "CREDIT_CARD",
       "city": "Cincinnati",
       "country": "USA",
       "cvv_status": "MATCH",
@@ -715,7 +721,7 @@ Sent when a recurring payment is created (`CREATED`), and when it changes, such 
       "bank_code": null,
       "barcode_id": null,
       "card_brand": "VISA",
-      "card_type": "DEBIT_CARD",
+      "card_type": "CREDIT_CARD",
       "city": "Cincinnati",
       "country": "USA",
       "created_row_at": "2026-11-09T17:58:05.000Z",
@@ -804,7 +810,7 @@ Sent when a recurring payment is created (`CREATED`), and when it changes, such 
       "bank_code": null,
       "barcode_id": null,
       "card_brand": "VISA",
-      "card_type": "DEBIT_CARD",
+      "card_type": "CREDIT_CARD",
       "city": "Cincinnati",
       "country": "USA",
       "created_row_at": "2026-11-09T17:58:05.000Z",
@@ -1310,16 +1316,16 @@ Sent when a payment method token is created (`CREATED`), and when it changes, su
   "payload": {
     "address_line1": "123 Main Street",
     "address_line2": null,
-    "bank_account_type": null,
-    "bank_code": null,
+    "bank_account_type": "PERSONAL_CHECKING",
+    "bank_code": "122105278",
     "barcode_id": null,
-    "card_brand": "VISA",
-    "card_type": "CREDIT_CARD",
+    "card_brand": null,
+    "card_type": null,
     "city": "Cincinnati",
     "country": null,
     "created_row_at": "2026-11-09T17:58:05.000Z",
-    "cvv_status": null,
-    "exp_date": "1230",
+    "cvv_status": "UNKNOWN",
+    "exp_date": null,
     "full_name": "Pat Theodore",
     "is_active": true,
     "issuing_country_code": "USA",
@@ -1327,7 +1333,7 @@ Sent when a payment method token is created (`CREATED`), and when it changes, su
     "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
     "metadata": "{}",
     "payment_method_id": "pt_pmt_4DuLyyzW1b1ImNbbPVy569",
-    "payment_type": "CARD",
+    "payment_type": "ACH",
     "payor": {
       "address_line1": "123 Main Street",
       "address_line2": null,
@@ -1360,16 +1366,16 @@ Sent when a payment method token is created (`CREATED`), and when it changes, su
   "payload": {
     "address_line1": "123 Main Street",
     "address_line2": null,
-    "bank_account_type": null,
-    "bank_code": null,
+    "bank_account_type": "PERSONAL_CHECKING",
+    "bank_code": "122105278",
     "barcode_id": null,
-    "card_brand": "VISA",
-    "card_type": "DEBIT_CARD",
+    "card_brand": null,
+    "card_type": null,
     "city": "Cincinnati",
     "country": "USA",
     "created_row_at": "2026-11-09T17:58:05.000Z",
-    "cvv_status": "MATCH",
-    "exp_date": "1230",
+    "cvv_status": "UNKNOWN",
+    "exp_date": null,
     "full_name": "Pat Theodore",
     "is_active": false,
     "issuing_country_code": "POL",
@@ -1377,7 +1383,7 @@ Sent when a payment method token is created (`CREATED`), and when it changes, su
     "merchant_uid": "e9f2387b-8727-450a-w3g2-fee9b49e42a1",
     "metadata": null,
     "payment_method_id": "pt_pmt_4DuLyyzW1b1ImNbbPVy569",
-    "payment_type": "CARD",
+    "payment_type": "ACH",
     "payor": {
       "address_line1": "123 Main Street",
       "address_line2": null,
