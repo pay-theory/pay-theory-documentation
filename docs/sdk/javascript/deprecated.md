@@ -65,6 +65,13 @@ The object accepts:
   - **savings**
 
 
+## payTheoryFields options
+
+`feeMode` and `elementIds` on [`payTheoryFields`](functions#paytheoryfields) are deprecated.
+
+- `feeMode` — pass it to [`transact`](functions#transact) instead, so the fee mode is set per payment.
+- `elementIds` — no longer needed. Mount the hosted fields in the default `pay-theory-*` container IDs.
+
 ## Confirmation flow
 
 The confirmation flow is deprecated. To show the payor the service fee before you charge, read it from the [state observer](event_listeners#service-fee) and pass it to `transact` as `fee`.
